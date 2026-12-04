@@ -43,7 +43,29 @@ elif [ "$sync_status" != 0 ]; then
     exit "$sync_status"
 fi
 
-echo "▶︎ 4/4 複製 App 到專案根目錄"
+echo "▶︎ 4/4 檢查簽章並複製 App 到專案根目錄"
+
+# 檢查一個 App 的簽章：有效、已開強化執行環境、沒有 get-task-allow。不合格就停下來。
+check_signing() {
+    local path="$1" name="$2" flags entitlements
+    codesign --verify --deep --strict "$path"
+    # 只看「flags=」那一段 (整段輸出含執行檔路徑，路徑裡剛好有 runtime 字樣會誤判)。
+    # 先存成變數再比對：pipefail 下直接接 grep -q 會因為管線提早關閉而誤判。
+    flags="$(codesign -dv "$path" 2>&1 | sed -n 's/.*flags=[^(]*(\([^)]*\)).*/\1/p')"
+    case ",$flags," in *,runtime,*) ;; *)
+        echo "  ⚠️ $name 沒有開啟強化執行環境 (Hardened Runtime)，簽章旗標：${flags:-讀不到}"; exit 1 ;;
+    esac
+    entitlements="$(codesign -d --entitlements - "$path" 2>/dev/null)"
+    case "$entitlements" in *get-task-allow*)
+        echo "  ⚠️ $name 帶有 get-task-allow (允許除錯器附加)，正式版不應該有"; exit 1 ;;
+    esac
+}
+
+# 先檢查編譯出來的兩個 App (FushiProbe 平常不複製出來，也一樣要檢查)，全部合格才動根目錄的 App
+for app in Fushi FushiProbe; do
+    check_signing "$DERIVED/Build/Products/Release/$app.app" "$app"
+done
+
 # 偵測工具 FushiProbe 是開發用的，平常只編譯 (確保程式碼沒壞)、不複製出來；
 # 需要量測時執行：FUSHI_COPY_PROBE=1 scripts/build.sh
 apps="Fushi"
@@ -51,10 +73,11 @@ apps="Fushi"
 for app in $apps; do
     src="$DERIVED/Build/Products/Release/$app.app"
     dst="$ROOT/$app.app"
-    if [ -d "$dst" ]; then
-        # 舊版移到垃圾桶，不永久刪除
-        mv "$dst" "$HOME/.Trash/$app-$(date +%Y%m%d-%H%M%S).app"
-    fi
-    ditto "$src" "$dst"
+    # 直接覆蓋成和新版完全一樣 (新版沒有的舊檔一併移除，簽章才不會失效)。
+    # 不把舊的 .app 丟進垃圾桶：AppCleaner 之類的工具看到 .app 進垃圾桶，會把 App 的設定一起帶走。
+    mkdir -p "$dst"
+    rsync -a --delete "$src/" "$dst/"
+    # 複製後再確認一次，確定複製過程沒有弄壞
+    check_signing "$dst" "$app"
     echo "  ✅ $dst"
 done

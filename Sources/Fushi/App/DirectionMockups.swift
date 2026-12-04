@@ -154,7 +154,7 @@ private struct BrandIllustrationMock: View {
                 HStack {
                     VStack(alignment: .leading, spacing: 2) {
                         Text("倒數 3 秒後鎖定").font(.system(size: 13, weight: .medium)).foregroundStyle(.white)
-                        Text("3 分鐘後自動解鎖").font(.system(size: 11)).foregroundStyle(.white.opacity(0.55))
+                        Text("5 分鐘後自動解鎖").font(.system(size: 11)).foregroundStyle(.white.opacity(0.55))
                     }
                     Spacer()
                     Text("開始清潔")
@@ -246,7 +246,7 @@ private struct BrightFreshMock: View {
                 .padding(.horizontal, 32).padding(.top, 18)
                 Spacer()
                 HStack {
-                    Text("倒數 3 秒後鎖定 · 3 分鐘後自動解鎖").font(.system(size: 12)).foregroundStyle(ink.opacity(0.55))
+                    Text("倒數 3 秒後鎖定 · 5 分鐘後自動解鎖").font(.system(size: 12)).foregroundStyle(ink.opacity(0.55))
                     Spacer()
                     Text("開始清潔")
                         .font(.system(size: 14, weight: .semibold)).foregroundStyle(.white)
@@ -353,7 +353,7 @@ private struct HybridMock: View {
                 .padding(.horizontal, 32).padding(.top, 12)
                 Spacer(minLength: 8)
                 HStack {
-                    Text("倒數 3 秒後鎖定 · 3 分鐘後自動解鎖").font(.system(size: 12)).foregroundStyle(ink.opacity(0.55))
+                    Text("倒數 3 秒後鎖定 · 5 分鐘後自動解鎖").font(.system(size: 12)).foregroundStyle(ink.opacity(0.55))
                     Spacer()
                     Text("開始清潔")
                         .font(.system(size: 14, weight: .semibold)).foregroundStyle(onAccent)
@@ -436,7 +436,7 @@ private struct PremiumToolMock: View {
                 }
                 .padding(.top, 40)
 
-                Text("3 分鐘後自動解鎖")
+                Text("5 分鐘後自動解鎖")
                     .font(.system(size: 13, weight: .medium))
                     .foregroundStyle(.white.opacity(0.6))
                     .padding(.top, 18)

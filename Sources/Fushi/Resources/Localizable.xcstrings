@@ -409,6 +409,40 @@
         }
       }
     },
+    "An app is using Secure Input (for example, the cursor is in a password field, or Terminal has Secure Keyboard Entry on). While it’s on, macOS hides the keyboard from Fushi, so you couldn’t end cleaning by holding Esc. Click outside the password field, then start cleaning.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Una app está usando la entrada segura (por ejemplo, el cursor está en un campo de contraseña o Terminal tiene activada la entrada de teclado segura). Mientras esté activa, macOS no deja que Fushi reciba el teclado, así que mantener pulsada Esc no podría terminar la limpieza. Haz clic fuera del campo de contraseña y empieza la limpieza."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "他の アプリ が「セキュリティ保護された入力」を使用中です (パスワード欄にカーソルがある、またはターミナルで「キーボード入力のセキュリティを保護」がオンなど)。この間は macOS が Fushi にキー入力を渡さないため、Esc を押し続けても清掃を終了できません。パスワード欄以外をクリックしてから清掃を始めてください。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "다른 앱이 ‘보안 입력’을 사용 중입니다(예: 암호 입력란에 커서가 있거나 터미널에서 ‘보안 키보드 입력’이 켜져 있음). 이때는 macOS가 Fushi에 키 입력을 전달하지 않아 Esc를 길게 눌러도 청소를 끝낼 수 없습니다. 암호 입력란 밖을 클릭한 다음 청소를 시작하세요."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "目前有 App 正在使用“安全输入”(例如光标停在密码框，或“终端”开启了安全键盘输入)。这段时间 macOS 不让拂拭收到按键，长按 Esc 会无法结束清洁。请先点按其他地方离开密码框，再开始清洁。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "目前有 App 正在使用「安全輸入」(例如游標停在密碼欄位，或終端機開了安全鍵盤輸入)。這段期間 macOS 不讓拂拭收到按鍵，長按 Esc 會無法結束清潔。請先點一下別的地方離開密碼欄位，再開始清潔。"
+          }
+        }
+      }
+    },
     "An external mouse must be connected before you start. Move it to bring up the control panel, then hold the red button for 2 s with the mouse.": {
       "localizations": {
         "es": {
@@ -477,36 +511,36 @@
         }
       }
     },
-    "Auto-unlock is 3 minutes by default. Change it from 30 seconds to 10 minutes in Fushi › Settings (⌘,).": {
+    "Auto-unlock is 5 minutes by default. Change it from 30 seconds to 10 minutes in Fushi › Settings (⌘,).": {
       "localizations": {
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "El desbloqueo automático es de 3 minutos por omisión. Puedes cambiarlo de 30 segundos a 10 minutos en Fushi › Ajustes (⌘,)."
+            "value": "El desbloqueo automático es de 5 minutos por omisión. Puedes cambiarlo de 30 segundos a 10 minutos en Fushi › Ajustes (⌘,)."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "自動解除までの時間は初期設定で 3 分です。「Fushi › 設定」(⌘,) で 30 秒〜10 分に変更できます。"
+            "value": "自動解除までの時間は初期設定で 5 分です。「Fushi › 設定」(⌘,) で 30 秒〜10 分に変更できます。"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "자동 해제 시간은 기본 3분입니다. ‘Fushi › 설정’(⌘,)에서 30초~10분으로 바꿀 수 있습니다."
+            "value": "자동 해제 시간은 기본 5분입니다. ‘Fushi › 설정’(⌘,)에서 30초~10분으로 바꿀 수 있습니다."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "自动解锁时间默认 3 分钟，可以在“拂拭 › 设置”(⌘,) 调整为 30 秒到 10 分钟。"
+            "value": "自动解锁时间默认 5 分钟，可以在“拂拭 › 设置”(⌘,) 调整为 30 秒到 10 分钟。"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "自動解鎖時間預設 3 分鐘，可以在「拂拭 › 設定」(⌘,) 調整為 30 秒到 10 分鐘。"
+            "value": "自動解鎖時間預設 5 分鐘，可以在「拂拭 › 設定」(⌘,) 調整為 30 秒到 10 分鐘。"
           }
         }
       }
@@ -813,6 +847,40 @@
           "stringUnit": {
             "state": "translated",
             "value": "清潔"
+          }
+        }
+      }
+    },
+    "Cleaning ended and everything is unlocked. An app turned on Secure Input (for example, a password field appeared). While it’s on, macOS hides the keyboard from Fushi, so the keyboard lock and holding Esc can’t work.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La limpieza terminó y todo está desbloqueado. Una app activó la entrada segura (por ejemplo, apareció un campo de contraseña). Mientras esté activa, macOS no deja que Fushi reciba el teclado, así que el bloqueo del teclado y mantener pulsada Esc no funcionan."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "清掃を終了し、すべてのロックを解除しました。他の アプリ が「セキュリティ保護された入力」をオンにしました (パスワード欄が表示されたなど)。この間は macOS が Fushi にキー入力を渡さないため、キーボードのロックも、Esc を押し続けて終了する操作も機能しません。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "청소를 끝내고 모든 잠금을 해제했습니다. 다른 앱이 ‘보안 입력’을 켰습니다(예: 암호 입력란이 나타남). 이때는 macOS가 Fushi에 키 입력을 전달하지 않아 키보드 잠금과 Esc 길게 누르기가 작동하지 않습니다."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "清洁已自动结束，全部解除锁定。有 App 开启了“安全输入”(例如弹出密码框)，这段时间 macOS 不让拂拭收到按键，键盘锁和长按 Esc 都会失效。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "清潔已自動結束，全部解除鎖定。有 App 開啟了「安全輸入」(例如跳出密碼欄位)，這段期間 macOS 不讓拂拭收到按鍵，鍵盤鎖和長按 Esc 都會失效。"
           }
         }
       }

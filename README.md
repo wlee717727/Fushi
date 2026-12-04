@@ -42,7 +42,7 @@ On a MacBook Pro with Touch display, wiping the PROLED XDR Display taps buttons,
 ## Designed so you can always get out
 
 - **Hold <kbd>Esc</kbd> for 3 seconds** ends any mode, even with the keyboard locked. A 3‑2‑1 ring shows the progress.
-- **Auto-unlock** after 30 s – 10 min (3 min by default), backed by independent timers that do not rely on the main thread.
+- **Auto-unlock** after 30 s – 10 min (5 min by default), backed by independent timers that do not rely on the main thread.
 - **Unplug the external mouse** in Full Lock and everything unlocks immediately.
 - If Fushi crashes or is force-quit, the lock disappears with it. Fushi never changes system settings.
 - Turning off the Accessibility permission during cleaning releases the lock within about 2 seconds.
@@ -93,7 +93,7 @@ scripts/build.sh
 This generates the project, runs the unit tests, builds a Release app and copies `Fushi.app` to the project folder. To open in Xcode: `xcodegen generate && open Fushi.xcodeproj`.
 
 Development notes:
-- Builds are ad-hoc signed. `signing/Fushi.req` pins the Release app's code-signing identity to its bundle ID, so the Accessibility permission survives rebuilds.
+- Builds are ad-hoc signed. `signing/Fushi.req` pins the Release app's code-signing identity to its bundle ID, so the Accessibility permission survives rebuilds. Release builds enable the Hardened Runtime and carry no `get-task-allow` entitlement, so other processes cannot inject code into Fushi to borrow its permission.
 - The Debug build is a separate app ("Fushi Dev", bundle ID `…Fushi.debug`) whose auto-unlock is capped at 30 seconds, so a bug can never lock you out for long.
 - Run unit tests with `xcodebuild -scheme Fushi test`. Debug-only tools: `-FushiSnapshot <folder>` renders the lock panels to PNG without locking anything.
 

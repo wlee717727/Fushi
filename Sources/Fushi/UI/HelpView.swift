@@ -22,7 +22,7 @@ struct HelpView: View {
                     HelpBullet("In the sidebar of the main window, choose Screen Cleaning, Keyboard Cleaning, Trackpad Cleaning, or Full Lock.")
                     HelpBullet("Click Start Cleaning (or press Return). Locking begins after a 3-second countdown; click Cancel or press Esc during the countdown to stop.")
                     HelpBullet("When you’re done, hold “Hold 2 s to end cleaning”, or wait for the automatic unlock.")
-                    HelpBullet("Auto-unlock is 3 minutes by default. Change it from 30 seconds to 10 minutes in Fushi › Settings (⌘,).")
+                    HelpBullet("Auto-unlock is 5 minutes by default. Change it from 30 seconds to 10 minutes in Fushi › Settings (⌘,).")
                 }
 
                 HelpSection(title: "Screen Cleaning", symbol: "sparkles.tv") {

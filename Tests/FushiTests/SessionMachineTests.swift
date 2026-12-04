@@ -85,6 +85,10 @@ final class SessionMachineTests: XCTestCase {
     func testDurationClampAndDebugCap() {
         XCTAssertEqual(SessionPolicy.effectiveDuration(requested: 5, isDebug: false), 30)
         XCTAssertEqual(SessionPolicy.effectiveDuration(requested: 180, isDebug: false), 180)
+        // 預設 5 分鐘，而且落在可調整的範圍內、對得上滑桿的每格 10 秒
+        XCTAssertEqual(SessionPolicy.defaultSeconds, 300)
+        XCTAssertTrue((SessionPolicy.minimumSeconds...SessionPolicy.maximumSeconds).contains(SessionPolicy.defaultSeconds))
+        XCTAssertEqual(SessionPolicy.defaultSeconds % SessionPolicy.stepSeconds, 0)
         XCTAssertEqual(SessionPolicy.effectiveDuration(requested: 9999, isDebug: false), 600)
         XCTAssertEqual(SessionPolicy.effectiveDuration(requested: 180, isDebug: true), 30)
         XCTAssertEqual(SessionPolicy.effectiveDuration(requested: 600, isDebug: true), 30)

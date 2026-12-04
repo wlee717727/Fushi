@@ -90,6 +90,8 @@ final class AppModel: ObservableObject {
     private let cleaningFlag = Locked(false)
     /// 上鎖失敗時是否要帶到權限頁 (外接滑鼠中斷、安全輸入這類失敗不需要)
     private var failureNeedsPermissionGuide = true
+    /// 鎖鍵盤或鎖觸控板期間持續檢查「安全輸入」(密碼欄位)：被接管時攔截器收不到按鍵 (鍵盤鎖失效、長按 Esc 收不到)
+    private var secureInputWatch = SecureInputWatch()
 
     private enum Keys {
         static let kind = "mode.kind"
@@ -189,8 +191,8 @@ final class AppModel: ObservableObject {
             return
         }
         // 有 App 正在用「安全輸入」(例如游標停在密碼欄位)：macOS 不讓任何 App 攔截鍵盤，鎖了也沒用
-        if mode.locksKeyboard && IsSecureEventInputEnabled() {
-            alertMessage = Self.secureInputMessage
+        if IsSecureEventInputEnabled(), let message = Self.secureInputStartMessage(for: mode) {
+            alertMessage = message
             return
         }
         Diagnostics.log("開始倒數：\(mode.storageValue)，設定 \(durationSeconds) 秒")
@@ -198,6 +200,18 @@ final class AppModel: ObservableObject {
     }
 
     static let secureInputMessage = String(localized: "An app is using Secure Input (for example, the cursor is in a password field, or Terminal has Secure Keyboard Entry on), so macOS won’t let any app lock the keyboard. Click outside the password field, then start cleaning.")
+
+    /// 只鎖觸控板時的說法：鍵盤沒鎖，問題是「長按 Esc 會收不到」
+    static let secureInputEscapeMessage = String(localized: "An app is using Secure Input (for example, the cursor is in a password field, or Terminal has Secure Keyboard Entry on). While it’s on, macOS hides the keyboard from Fushi, so you couldn’t end cleaning by holding Esc. Click outside the password field, then start cleaning.")
+    /// 清潔途中被安全輸入接管：說清楚「已經自動結束、已經解鎖」
+    static let secureInputDuringCleaningMessage = String(localized: "Cleaning ended and everything is unlocked. An app turned on Secure Input (for example, a password field appeared). While it’s on, macOS hides the keyboard from Fushi, so the keyboard lock and holding Esc can’t work.")
+
+    /// 安全輸入開著時不能開始的原因；nil 代表這個模式不受影響 (螢幕清潔：全黑視窗自己收得到 Esc)
+    static func secureInputStartMessage(for mode: CleaningMode) -> String? {
+        if mode.locksKeyboard { return secureInputMessage }
+        if mode.escapeNeedsEventTap { return secureInputEscapeMessage }
+        return nil
+    }
 
     func startLastMode() {
         if let lastMode { start(lastMode) }
@@ -358,9 +372,9 @@ final class AppModel: ObservableObject {
             failureNeedsPermissionGuide = false
             send(.lockFailed(String(localized: "The external mouse disconnected, so Full Lock can’t start safely. Make sure the mouse is charged and connected, then try again."))); return
         }
-        if mode.locksKeyboard && IsSecureEventInputEnabled() {
+        if IsSecureEventInputEnabled(), let message = Self.secureInputStartMessage(for: mode) {
             failureNeedsPermissionGuide = false
-            send(.lockFailed(Self.secureInputMessage)); return
+            send(.lockFailed(message)); return
         }
         cleaningFlag.set(true)
         armLastResort(deadline: deadline)
@@ -411,6 +425,7 @@ final class AppModel: ObservableObject {
         case .screenB:
             overlay.show()
             installOverlayMonitors()
+            startScreenEscapeGuard(deadline: deadline)
         case .deckC(let target):
             hud.show(DeckLockHUD(model: self, target: target))
         case .all:
@@ -430,8 +445,40 @@ final class AppModel: ObservableObject {
         }
     }
 
+    /// 螢幕清潔的第二道 Esc 保險：有「輔助使用」權限時，另外用底層監聽看長按 Esc 3 秒 (只看按鍵、什麼都不擋)。
+    /// 全黑視窗自己的按鍵處理要靠拂拭在前景；萬一前景被系統對話框搶走又搶不回來，
+    /// 按鍵會送到別的 App，長按 Esc 就收不到。底層監聽不受前景影響，也不經過主執行緒。
+    /// 這是「多一道」而不是「取代」：全黑視窗照常自己計時 (handleOverlayKey)，
+    /// 因為底層監聽也有收不到的時候 (別的 App 開著安全輸入、按鍵來自遠端控制)。
+    /// 沒有權限或啟動失敗時就只有全黑視窗那一道 (螢幕清潔本來就不需要權限)。
+    private func startScreenEscapeGuard(deadline: Date) {
+        guard permissions.accessibility else { return }
+        pointerLocker.onPermissionLost = {
+            // 螢幕清潔不靠這個權限上鎖：權限被關掉只是少一道保險，全黑視窗那一道還在，不結束清潔
+            Diagnostics.log("螢幕清潔：輔助使用權限被撤銷，Esc 只剩全黑視窗處理")
+        }
+        let started = pointerLocker.start(policy: .watchEscapeOnly, until: deadline)
+        Diagnostics.log("螢幕清潔：Esc 底層監聽\(started ? "已啟動" : "無法啟動，只由全黑視窗處理")")
+    }
+
+    /// 鎖鍵盤或鎖觸控板期間每 0.2 秒檢查一次：有 App 打開了「安全輸入」(例如跳出密碼視窗)，
+    /// 攔截器就收不到按鍵：鍵盤鎖失效、長按 Esc 也收不到 (只鎖觸控板時 Esc 是主要出口)。
+    /// 這時結束清潔並告訴使用者，不要讓畫面繼續顯示「已鎖定」。螢幕清潔不受影響，不檢查。
+    private func checkSecureInput() {
+        guard state.isCleaning, state.activeMode?.escapeNeedsEventTap == true else {
+            secureInputWatch.reset()
+            return
+        }
+        guard secureInputWatch.observe(IsSecureEventInputEnabled()) else { return }
+        secureInputWatch.reset()
+        Diagnostics.log("清潔中偵測到安全輸入，攔截器收不到按鍵，自動結束清潔")
+        failureNeedsPermissionGuide = false
+        send(.lockFailed(Self.secureInputDuringCleaningMessage))
+    }
+
     private func endCleaning() {
         cleaningFlag.set(false)
+        secureInputWatch.reset()
         safetyTimer?.cancel()
         safetyTimer = nil
         lastResortTimer?.cancel()
@@ -490,11 +537,12 @@ final class AppModel: ObservableObject {
     private func startTicker() {
         guard ticker == nil else { return }
         // 加到 .common 模式：選單打開或拖曳時計時器也照常跑
-        let timer = Timer(timeInterval: 0.2, repeats: true) { [weak self] _ in
+        let timer = Timer(timeInterval: SessionPolicy.secureInputCheckInterval, repeats: true) { [weak self] _ in
             MainActor.assumeIsolated {
                 guard let self else { return }
                 self.now = Date()
                 self.send(.tick(now: self.now))
+                self.checkSecureInput()
             }
         }
         RunLoop.main.add(timer, forMode: .common)
@@ -549,6 +597,8 @@ final class AppModel: ObservableObject {
         case .keyDown:
             // B 面：按鍵不叫出控制面板 (面板一出現，觸控螢幕就能按到東西，擦螢幕時會誤觸)。
             // 只讓畫面呼吸一下提示「長按 Esc 3 秒結束」；按住 Esc 則顯示倒數。
+            // 全黑視窗永遠自己計時。有底層監聽時 (startScreenEscapeGuard) 兩條路同時跑、互不排斥：
+            // 底層監聽收得到就由它先完成；收不到時 (別的 App 開著安全輸入、遠端控制送來的按鍵) 由這裡墊底
             if event.keyCode == escape && !event.isARepeat { beginEscHold() }
             nudge()
         case .keyUp:
@@ -602,7 +652,8 @@ final class AppModel: ObservableObject {
         cancelEscHold()
         escHolding = true
         escHoldStartedAt = Date()
-        let timer = Timer(timeInterval: SessionPolicy.emergencyEscapeSeconds, repeats: false) { [weak self] _ in
+        // 比底層監聽晚一點點到期：正常情況讓底層監聽先完成 (它會吞掉還按著的 Esc，不會打進前景 App)
+        let timer = Timer(timeInterval: SessionPolicy.overlayEscapeSeconds, repeats: false) { [weak self] _ in
             MainActor.assumeIsolated {
                 guard let self, self.escHolding else { return }
                 self.escHolding = false

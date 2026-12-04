@@ -15,7 +15,7 @@ enum PanelSnapshots {
 
         // B 面：控制面板亮起，剩餘 2:43
         var b = SessionState(isDebugBuild: false)
-        b.handle(.start(.screenB, requestedSeconds: 180, now: t0))
+        b.handle(.start(.screenB, requestedSeconds: 300, now: t0))
         b.handle(.tick(now: t0.addingTimeInterval(3)))
         b.handle(.keyPressed(now: t0.addingTimeInterval(20)))
         model.debugPreview(state: b, now: t0.addingTimeInterval(20))
@@ -23,7 +23,7 @@ enum PanelSnapshots {
 
         // 倒數：剩 2 秒
         var c = SessionState(isDebugBuild: false)
-        c.handle(.start(.deckC(.keyboard), requestedSeconds: 180, now: t0))
+        c.handle(.start(.deckC(.keyboard), requestedSeconds: 300, now: t0))
         for dark in [false, true] {
             model.debugPreview(state: c, now: t0.addingTimeInterval(1.2))
             render(CountdownHUD(model: model), "倒數面板", out, dark: dark)
@@ -31,7 +31,7 @@ enum PanelSnapshots {
 
         // 鍵盤已鎖定：剩 2:43
         var k = SessionState(isDebugBuild: false)
-        k.handle(.start(.deckC(.keyboard), requestedSeconds: 180, now: t0))
+        k.handle(.start(.deckC(.keyboard), requestedSeconds: 300, now: t0))
         k.handle(.tick(now: t0.addingTimeInterval(3)))
         for dark in [false, true] {
             model.debugPreview(state: k, now: t0.addingTimeInterval(20))
@@ -46,7 +46,7 @@ enum PanelSnapshots {
         }
         // 全黑時碰到鍵盤：呼吸提示 (第 0.7 秒，接近最亮)
         var dark = SessionState(isDebugBuild: false)
-        dark.handle(.start(.all, requestedSeconds: 180, now: t0))
+        dark.handle(.start(.all, requestedSeconds: 300, now: t0))
         dark.handle(.tick(now: t0.addingTimeInterval(3)))
         model.debugPreview(state: dark, now: t0.addingTimeInterval(20), nudgeAt: Date().addingTimeInterval(-0.7))
         render(OverlayRootView(model: model).frame(width: 900, height: 560), "全黑呼吸提示", out, dark: true)

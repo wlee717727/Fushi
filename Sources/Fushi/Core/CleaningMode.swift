@@ -66,6 +66,13 @@ enum CleaningMode: Hashable, Sendable {
         }
     }
 
+    /// 長按 Esc 要靠事件攔截器才收得到的模式 (鎖鍵盤或鎖觸控板)。
+    /// 別的 App 打開「安全輸入」(密碼欄位) 時攔截器收不到按鍵，所以這些模式不能開始，清潔中也要結束。
+    /// 螢幕清潔不算：全黑視窗在前景，自己收得到 Esc。
+    var escapeNeedsEventTap: Bool {
+        locksKeyboard || locksTrackpad
+    }
+
     /// 需要「輔助使用」權限嗎？(主動攔截鍵盤事件才需要)
     var needsAccessibility: Bool {
         locksKeyboard || locksTrackpad

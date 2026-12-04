@@ -40,6 +40,12 @@ struct PointerBlockPolicy: Equatable, Sendable {
     var blockBuiltInTrackpad: Bool
     var blockTouchScreen: Bool
 
+    /// 什麼都不擋，只借用攔截器監看長按 Esc (螢幕清潔的第二道保險)
+    static let watchEscapeOnly = PointerBlockPolicy(blockBuiltInTrackpad: false, blockTouchScreen: false)
+
+    /// 這個設定會不會擋下任何指標事件；不會的話，攔截器連指標事件都不用收
+    var blocksAnything: Bool { blockBuiltInTrackpad || blockTouchScreen }
+
     func shouldBlock(_ source: PointerSource) -> Bool {
         switch source {
         case .builtInTrackpad: return blockBuiltInTrackpad

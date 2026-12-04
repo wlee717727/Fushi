@@ -38,7 +38,7 @@
 ## 設計上一定解得開
 
 - **長按 <kbd>Esc</kbd> 3 秒**：任何模式都能結束，鍵盤鎖住時也有效，畫面會出現 3、2、1 倒數圓環。
-- **時間到自動解鎖**：30 秒～10 分鐘 (預設 3 分鐘)，有不經過主程式的獨立保險計時器。
+- **時間到自動解鎖**：30 秒～10 分鐘 (預設 5 分鐘)，有不經過主程式的獨立保險計時器。
 - **全部鎖定時拔掉外接滑鼠**：立刻全部解鎖。
 - 拂拭當掉或被強制結束時，鎖定會一起消失；拂拭不修改任何系統設定。
 - 清潔中關掉「輔助使用」權限，約 2 秒內自動解除。
@@ -84,7 +84,7 @@ scripts/build.sh
 會產生專案、跑單元測試、建置 Release 版，並把 `Fushi.app` 複製到專案資料夾。想用 Xcode 開啟：`xcodegen generate && open Fushi.xcodeproj`。
 
 開發者注意：
-- 使用 ad-hoc 簽章；`signing/Fushi.req` 把 Release 版的簽章身分固定成 Bundle ID，重新建置後「輔助使用」權限不會失效。
+- 使用 ad-hoc 簽章；`signing/Fushi.req` 把 Release 版的簽章身分固定成 Bundle ID，重新建置後「輔助使用」權限不會失效。Release 版開啟強化執行環境 (Hardened Runtime)、不帶 `get-task-allow`，其他程式無法把程式碼塞進拂拭借用權限。
 - 開發版是另一個 App (「Fushi Dev」，Bundle ID `…Fushi.debug`)，自動解鎖上限 30 秒，程式有 bug 也不會把你鎖太久。
 - 開發版工具：`-FushiSnapshot <資料夾>` 可以把鎖定面板直接畫成 PNG，不必真的鎖定。
 

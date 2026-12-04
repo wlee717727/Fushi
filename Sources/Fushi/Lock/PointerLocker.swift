@@ -80,7 +80,8 @@ final class PointerLocker: @unchecked Sendable {
                                       22, 23, 24,               // 捲動、數位板
                                       25, 26, 27,               // 其他按鍵、拖曳
                                       29, 30, 31, 32, 33, 34]   // 手勢、縮放、滑動、智慧縮放、查詢、壓力
-        var mask = pointerTypes.reduce(CGEventMask(0)) { $0 | (CGEventMask(1) << $1) }
+        // 只當 Esc 保險用 (什麼都不擋) 時，指標事件完全不經過拂拭，只收按鍵
+        var mask = policy.blocksAnything ? pointerTypes.reduce(CGEventMask(0)) { $0 | (CGEventMask(1) << $1) } : CGEventMask(0)
         mask |= CGEventMask(1) << CGEventType.keyDown.rawValue
         mask |= CGEventMask(1) << CGEventType.keyUp.rawValue
 
@@ -145,7 +146,7 @@ final class PointerLocker: @unchecked Sendable {
         lock.lock()
         let tap = self.tap, source = self.source, runLoop = self.runLoop
         let watchdog = self.watchdog, drainTimer = self.drainTimer
-        let wasActive = active, summary = stats
+        let wasActive = active, summary = stats, watchOnly = !policy.blocksAnything
         self.tap = nil; self.source = nil; self.runLoop = nil
         self.watchdog = nil; self.drainTimer = nil
         self.active = false
@@ -155,7 +156,11 @@ final class PointerLocker: @unchecked Sendable {
             let text = summary.sorted { $0.key < $1.key }
                 .map { "\($0.key) seen \($0.value.seen), blocked \($0.value.blocked)" }
                 .joined(separator: "; ")
-            Diagnostics.log("指標攔截結束：\(text.isEmpty ? "沒有收到任何指標事件" : text)")
+            if watchOnly {
+                Diagnostics.log("Esc 底層監聽結束 (只看按鍵，不處理指標事件)")
+            } else {
+                Diagnostics.log("指標攔截結束：\(text.isEmpty ? "沒有收到任何指標事件" : text)")
+            }
         }
         emergency.stop()
         watchdog?.cancel()
@@ -208,6 +213,7 @@ final class PointerLocker: @unchecked Sendable {
         let running = active && Date() < deadline && ProcessInfo.processInfo.systemUptime < deadlineUptime
         let drain = draining
         let tap = self.tap
+        let blocksAnything = policy.blocksAnything
         lock.unlock()
 
         if type == .tapDisabledByTimeout || type == .tapDisabledByUserInput {
@@ -232,6 +238,8 @@ final class PointerLocker: @unchecked Sendable {
         }
         // 時間到、已停止、或已經解鎖：指標一律放行
         guard running, !drain else { return pass }
+        // 只當 Esc 保險用 (螢幕清潔)：什麼都不擋，指標事件直接放行，不查來源
+        guard blocksAnything else { return pass }
 
         // 指標事件：查來源 → 判斷擋不擋
         let now = ProcessInfo.processInfo.systemUptime
