@@ -2690,6 +2690,74 @@
         }
       }
     },
+    "If you downloaded Fushi with a web browser, macOS may stop fushi-cli as soon as it runs, because Fushi isn’t notarized by Apple.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Si descargaste Fushi con un navegador web, es posible que macOS detenga fushi-cli en cuanto se ejecute, porque Fushi no está certificada (notarizada) por Apple."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Web ブラウザで Fushi をダウンロードした場合、Fushi は Apple の公証を受けていないため、fushi-cli が実行と同時に macOS によって停止されることがあります。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "웹 브라우저로 Fushi를 다운로드했다면, Fushi는 Apple의 공증을 받지 않았기 때문에 fushi-cli가 실행되자마자 macOS에 의해 중지될 수 있습니다."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "如果你是用浏览器下载拂拭的，fushi-cli 可能一运行就被 macOS 停止，因为拂拭没有经过 Apple 公证。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "如果你是用瀏覽器下載拂拭的，fushi-cli 可能一執行就被 macOS 停止，因為拂拭沒有經過 Apple 公證。"
+          }
+        }
+      }
+    },
+    "In Terminal, once you’ve confirmed the download hasn’t been tampered with, run “xattr -dr com.apple.quarantine” followed by the path to Fushi.app, then try again. The README has the details.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "En Terminal, cuando confirmes que la descarga no ha sido alterada, ejecuta “xattr -dr com.apple.quarantine” seguido de la ruta de Fushi.app y vuelve a intentarlo. El README tiene los detalles."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ダウンロードしたファイルが改ざんされていないことを確認したら、ターミナルで「xattr -dr com.apple.quarantine」に続けて Fushi.app のパスを入力して実行し、もう一度お試しください。詳しい手順は README をご覧ください。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "다운로드한 파일이 변조되지 않았는지 확인한 다음, 터미널에서 ‘xattr -dr com.apple.quarantine’ 뒤에 Fushi.app의 경로를 붙여 실행하고 다시 시도하세요. 자세한 방법은 README를 참고하세요."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "确认下载的文件没有被篡改之后，在“终端”运行“xattr -dr com.apple.quarantine”，后面加上 Fushi.app 的路径，然后再试一次。详细步骤请参阅 README。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "確認下載的檔案沒有被竄改之後，在終端機執行「xattr -dr com.apple.quarantine」，後面加上 Fushi.app 的路徑，再試一次。詳細步驟請看 README。"
+          }
+        }
+      }
+    },
     "In Terminal, run that path followed by “help” to see the commands. Requests, results, and status are kept in ~/Library/Application Support/Fushi.": {
       "localizations": {
         "es": {

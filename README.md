@@ -93,6 +93,22 @@ Add `--dry-run` to `start`, `stop` or `set-duration` to check a request without 
 - The folder is readable and writable only by your user. Any program already running as you could also write a request there. It can ask Fushi to start cleaning, but every start has the 3 s countdown and ends when you hold Esc for 3 s; after you end cleaning by hand, requests cannot start it again for 60 s, and requests may start at most 10 times per 10 minutes. To turn the entry off: `defaults write com.wlee717727.Fushi agent.enabled -bool NO`.
 - `selftest` cannot verify the physical built-in trackpad, touch screen or mouse (their hardware source cannot be faked); test those by hand.
 
+**If macOS stops `fushi-cli` right away (downloaded with a browser)**
+
+Fushi is not notarized by Apple. When the ZIP was downloaded with a web browser, macOS marks every file inside as quarantined, and running `fushi-cli` from Terminal is stopped immediately (exit code 137; Terminal shows only `killed`). The app itself still opens with **Open Anyway**, but that may not be enough for `fushi-cli` (not verified). Copies you build yourself or download with `gh release download` are not affected (verified). If a copy moved over iCloud or a USB drive shows the same problem, use the same fix.
+
+1. Check the ZIP you downloaded (not the unzipped app) against the SHA-256 in the release notes:
+   ```bash
+   shasum -a 256 ~/Downloads/Fushi-v0.5.1-macOS-Universal.zip
+   ```
+2. Remove the quarantine mark from the whole app (removing it from `fushi-cli` alone is not enough):
+   ```bash
+   xattr -dr com.apple.quarantine /Applications/Fushi.app
+   ```
+   If Fushi.app is somewhere else, type the command and a space, then drag Fushi.app from Finder into the Terminal window to fill in its path.
+
+macOS will no longer ask for confirmation when opening this copy, so do this only for a copy downloaded from this project's Releases page whose checksum you have confirmed.
+
 ## Privacy
 
 - Fushi blocks input only while cleaning. It **never records what you type** and has **no network access**.

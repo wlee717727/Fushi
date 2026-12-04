@@ -84,6 +84,22 @@
 - 資料夾只有你自己的帳號能讀寫。已經用你的身分在執行的程式也能放申請單。它可以要求開始清潔，但每次都有 3 秒倒數、長按 Esc 3 秒就解開；你親手結束之後 60 秒內，申請單不能再開始，而且 10 分鐘內最多只能開始 10 次。要整個關掉：`defaults write com.wlee717727.Fushi agent.enabled -bool NO`。
 - `selftest` 無法驗證實體的內建觸控板、觸控螢幕與滑鼠 (裝置來源的訊號假造不出來)，這幾項要親手測試。
 
+**`fushi-cli` 一執行就被 macOS 停止 (用瀏覽器下載的)**
+
+拂拭沒有經過 Apple 公證。用瀏覽器下載的 ZIP，裡面每個檔案都會被 macOS 加上「隔離標記」，從終端機執行 `fushi-cli` 會立刻被停止 (結束代碼 137，終端機只顯示 `killed`)。App 本身照樣可以用「強制打開」開啟，但這樣不一定能讓 `fushi-cli` 也能用 (尚未驗證)。自己編譯、或用 `gh release download` 下載的不受影響 (已驗證)。透過 iCloud 或隨身碟複製的如果遇到同樣情況，用同一個方法處理。
+
+1. 先確認下載的 ZIP 檔 (不是解壓後的 App) 和 Release 說明裡的 SHA-256 一樣：
+   ```bash
+   shasum -a 256 ~/Downloads/Fushi-v0.5.1-macOS-Universal.zip
+   ```
+2. 移除整個 App 的隔離標記 (只移除 `fushi-cli` 自己的沒有用)：
+   ```bash
+   xattr -dr com.apple.quarantine /Applications/Fushi.app
+   ```
+   如果 Fushi.app 不在「應用程式」資料夾，先打好指令和一個空白，再從 Finder 把 Fushi.app 拖進終端機視窗，路徑會自動填好。
+
+移除之後，macOS 打開這一份 App 時不會再跳出確認，所以只對從本專案 Release 頁面下載、校驗碼確認過的那一份這樣做。
+
 ## 隱私
 
 - 只在清潔期間攔截輸入，**不記錄你按了什麼**，**不連網**。
