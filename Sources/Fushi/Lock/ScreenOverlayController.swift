@@ -79,6 +79,11 @@ final class ScreenOverlayController {
         setCursorHidden(false)
     }
 
+    /// 全黑視窗是不是前景的焦點視窗 (是的話，按鍵都會送到這裡並被吃掉)
+    var isFrontmostKey: Bool {
+        isShowing && NSApp.isActive && windows.contains { $0.isKeyWindow }
+    }
+
     /// 確認拂拭在前景、全黑視窗是焦點視窗
     func reclaimFocus() {
         guard isShowing else { return }

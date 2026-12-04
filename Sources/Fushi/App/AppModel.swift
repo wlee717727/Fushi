@@ -47,7 +47,12 @@ final class AppModel: ObservableObject {
     @Published var keyboardAlsoLocksTrackpad: Bool {
         didSet { defaults.set(keyboardAlsoLocksTrackpad, forKey: Keys.keyboardAlsoTrackpad) }
     }
-    @Published var durationSeconds: Int { didSet { defaults.set(durationSeconds, forKey: Keys.duration) } }
+    @Published var durationSeconds: Int {
+        didSet {
+            defaults.set(durationSeconds, forKey: Keys.duration)
+            agent.scheduleStatusWrite()
+        }
+    }
     @Published var autoStartLastMode: Bool { didSet { defaults.set(autoStartLastMode, forKey: Keys.autoStart) } }
     @Published private(set) var lastMode: CleaningMode?
     /// App 內選的語言：寫進這個 App 自己的 AppleLanguages (和「系統設定 › 語言與地區 › App」同一個設定)
@@ -78,6 +83,8 @@ final class AppModel: ObservableObject {
     /// 外接滑鼠 (全鎖需要)
     let externalMouse = ExternalMouseMonitor()
     private lazy var overlay = ScreenOverlayController(model: self)
+    /// 給 AI agent 用的指令入口 (fushi-cli 的申請單由它處理)
+    private(set) lazy var agent = AgentBridge(model: self)
     private let hud = FloatingHUD()
     private var ticker: Timer?
     private var escTimer: Timer?
@@ -174,29 +181,53 @@ final class AppModel: ObservableObject {
         start(mode)
     }
 
-    func start(_ mode: CleaningMode) {
-        guard state.isIdle else { return }
+    /// 開始清潔的結果 (畫面與指令入口共用)
+    enum StartOutcome: Equatable {
+        case started
+        /// 正在倒數或清潔中
+        case busy
+        /// 缺少「輔助使用」權限
+        case needsPermission
+        /// 其他不能開始的原因 (給使用者看的文字)
+        case blocked(String)
+    }
+
+    /// 現在不能開始這個模式的原因；nil 代表可以開始。只檢查，不改任何狀態、不跳出任何畫面。
+    func startBlocker(for mode: CleaningMode) -> StartOutcome? {
+        guard state.isIdle else { return .busy }
         if mode == .all && !externalMouse.isConnected {
-            alertMessage = String(localized: "Full Lock needs an external mouse (Bluetooth or USB); you’ll use it to finish.")
-            return
+            return .blocked(String(localized: "Full Lock needs an external mouse (Bluetooth or USB); you’ll use it to finish."))
         }
-        if let reason = mode.unavailableReason {
-            alertMessage = reason
-            return
-        }
-        // 缺少權限就不進入鎖定，直接帶到權限引導畫面
+        if let reason = mode.unavailableReason { return .blocked(reason) }
+        // 缺少權限就不進入鎖定
         permissions.refresh()
-        if mode.needsAccessibility && !permissions.accessibility {
-            presentPermissionGuide()
-            return
-        }
+        if mode.needsAccessibility && !permissions.accessibility { return .needsPermission }
         // 有 App 正在用「安全輸入」(例如游標停在密碼欄位)：macOS 不讓任何 App 攔截鍵盤，鎖了也沒用
         if IsSecureEventInputEnabled(), let message = Self.secureInputStartMessage(for: mode) {
-            alertMessage = message
-            return
+            return .blocked(message)
         }
-        Diagnostics.log("開始倒數：\(mode.storageValue)，設定 \(durationSeconds) 秒")
-        send(.start(mode, requestedSeconds: durationSeconds, now: Date()))
+        return nil
+    }
+
+    /// 開始清潔 (先倒數 3 秒)。
+    /// - seconds：這一次的自動解鎖秒數；nil 用設定值。
+    /// - presentUI：不能開始時要不要跳出提示或帶到權限頁 (指令入口呼叫時為 false，原因寫在回覆裡)。
+    @discardableResult
+    func start(_ mode: CleaningMode, seconds: Int? = nil, presentUI: Bool = true) -> StartOutcome {
+        if let blocker = startBlocker(for: mode) {
+            if presentUI {
+                switch blocker {
+                case .blocked(let message): alertMessage = message
+                case .needsPermission: presentPermissionGuide()
+                case .busy, .started: break
+                }
+            }
+            return blocker
+        }
+        let requested = seconds ?? durationSeconds
+        Diagnostics.log("開始倒數：\(mode.storageValue)，設定 \(requested) 秒")
+        send(.start(mode, requestedSeconds: requested, now: Date()))
+        return state.isCountingDown ? .started : .busy
     }
 
     static let secureInputMessage = String(localized: "An app is using Secure Input (for example, the cursor is in a password field, or Terminal has Secure Keyboard Entry on), so macOS won’t let any app lock the keyboard. Click outside the password field, then start cleaning.")
@@ -272,6 +303,7 @@ final class AppModel: ObservableObject {
             DispatchQueue.main.asyncAfter(deadline: .now() + 2) { [weak self] in self?.relaunch() }
         }
         #endif
+        agent.start()
         // 只有「真的還沒允許」時才主動帶到權限頁；已經允許就直接停在模式頁
         permissions.refresh()
         if needsFirstRunGuide && !permissions.accessibility {
@@ -287,11 +319,31 @@ final class AppModel: ObservableObject {
 
     /// App 結束前：保證所有鎖定都解除。
     func emergencyStop() {
+        agent.appWillTerminate(wasIdle: state.isIdle)
         locker.stop()
         pointerLocker.stop()
         overlay.hide()
         hud.hide()
         removeMonitors()
+    }
+
+    // MARK: 指令入口的自我檢查
+
+    /// 各道鎖「現在實際上」的狀態 (只讀)，給指令入口的自我檢查用。
+    struct LockProbe: Equatable {
+        var blackScreenShown: Bool
+        /// 全黑視窗是前景的焦點視窗 (按鍵會送到它那裡並被吃掉)
+        var blackScreenIsFrontmost: Bool
+        var keyboardTapActive: Bool
+        var pointerTapActive: Bool
+        /// 鍵盤鎖到目前為止擋下幾個事件 (只有數量，沒有內容)
+        var keysBlocked: Int
+    }
+
+    var lockProbe: LockProbe {
+        LockProbe(blackScreenShown: overlay.isShowing, blackScreenIsFrontmost: overlay.isFrontmostKey,
+                  keyboardTapActive: locker.isActive,
+                  pointerTapActive: pointerLocker.isActive, keysBlocked: locker.blockedCount)
     }
 
     #if DEBUG
@@ -317,6 +369,7 @@ final class AppModel: ObservableObject {
         state = new
         now = Date()
         applyEffects(from: old, to: new)
+        agent.stateChanged(from: old, to: new)
     }
 
     private func applyEffects(from old: SessionState, to new: SessionState) {

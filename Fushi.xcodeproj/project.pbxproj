@@ -8,11 +8,15 @@
 
 /* Begin PBXBuildFile section */
 		019BF4E1A711DC6AF4A7812B /* MainView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A8E74EDC661FC95138801449 /* MainView.swift */; };
+		0B41170F5E09AD1C7079B855 /* AgentProtocol.swift in Sources */ = {isa = PBXBuildFile; fileRef = 24BDC97453380AF6BBCFF360 /* AgentProtocol.swift */; };
 		19CD029BF6D5260AE5CB155B /* SessionPolicy.swift in Sources */ = {isa = PBXBuildFile; fileRef = CBD2A29B0E7933C143885880 /* SessionPolicy.swift */; };
 		1A6B2B769FEDB5B1D3D52038 /* PointerPolicyTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1CBB383C52E6E563054241DA /* PointerPolicyTests.swift */; };
+		222488C68F96BD9482F6BD2D /* AgentSafety.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8C06DF97DE3BE0C58E64D7FE /* AgentSafety.swift */; };
+		239FA1BD2F370ADE741ADB20 /* AgentProtocolTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5F815E8B6055C66372755105 /* AgentProtocolTests.swift */; };
 		23D3E614E435258FA5D0C291 /* Brand.swift in Sources */ = {isa = PBXBuildFile; fileRef = BCC02EC2309578F3916F95F2 /* Brand.swift */; };
 		24E099B891CDA70E89A00D3C /* AppLanguageTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 154579ED19FBCE7A480A53E1 /* AppLanguageTests.swift */; };
 		267325ECE5F8FDBA9819DD89 /* FushiProbeApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = E0866B689F81FB7DEC8BA112 /* FushiProbeApp.swift */; };
+		28DA163BE5F93D717461C876 /* AgentBridge.swift in Sources */ = {isa = PBXBuildFile; fileRef = FC01E7C6DA5C892FA586247F /* AgentBridge.swift */; };
 		2A0E96D9276F36A9B098F2C8 /* EmergencyGuard.swift in Sources */ = {isa = PBXBuildFile; fileRef = BE408DCD66C24B54B9758DB8 /* EmergencyGuard.swift */; };
 		330537DDE74B7C3EE9220F48 /* AppModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 29B43EB3CEAF9CE40A7EC3DD /* AppModel.swift */; };
 		3793EC1203C408FF5964F1A4 /* EventTapProbe.swift in Sources */ = {isa = PBXBuildFile; fileRef = F5A1239722E6C11D881E2570 /* EventTapProbe.swift */; };
@@ -20,6 +24,7 @@
 		3CE47AB33C3DC8392B4D86D5 /* PointerPolicy.swift in Sources */ = {isa = PBXBuildFile; fileRef = C3276AD47A8138D2681136DF /* PointerPolicy.swift */; };
 		3E24B5CAF6ABF2B4D375FC26 /* KeyboardLocker.swift in Sources */ = {isa = PBXBuildFile; fileRef = 967266E60F9086337E8677BD /* KeyboardLocker.swift */; };
 		472176BE24DE3C98F769BCA8 /* ProbeRecorder.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2AF103BE7B36930F6D5115AE /* ProbeRecorder.swift */; };
+		484DA4D214E87B8581D4C991 /* AgentProtocol.swift in Sources */ = {isa = PBXBuildFile; fileRef = 24BDC97453380AF6BBCFF360 /* AgentProtocol.swift */; };
 		4BDE17B27703576610A7AA26 /* TouchPadView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 41FEDFF30A48C770F3F324BF /* TouchPadView.swift */; };
 		512FF9C8B8000E5F9B054F74 /* EventSender.swift in Sources */ = {isa = PBXBuildFile; fileRef = FB7CA83D6866ADB53C72CAFA /* EventSender.swift */; };
 		513F2592531FF3F928143A3E /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 53562E471E05A85E313126E9 /* Assets.xcassets */; };
@@ -27,19 +32,24 @@
 		54EE291848C0B030F65B9E4B /* EventSourceLookup.swift in Sources */ = {isa = PBXBuildFile; fileRef = C8E7E89CB8C5951953980833 /* EventSourceLookup.swift */; };
 		566ED4BAF0933472BBCDB7FC /* PermissionCenter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 11DC7CA18707E8CBED699BCA /* PermissionCenter.swift */; };
 		58DB94912223360C95C5B84C /* ObjCSafe.m in Sources */ = {isa = PBXBuildFile; fileRef = DA3DB8FAF4E44D249D8E03DB /* ObjCSafe.m */; };
+		5CD997501AA9593E71A84C58 /* AgentProtocol.swift in Sources */ = {isa = PBXBuildFile; fileRef = 24BDC97453380AF6BBCFF360 /* AgentProtocol.swift */; };
 		60A4C0C5E906EACCB9DC990D /* PointerLocker.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B664AEE4F53DA1D8BFEF1C9 /* PointerLocker.swift */; };
 		70062C156BC7C2C7F5795DF8 /* PointerPolicy.swift in Sources */ = {isa = PBXBuildFile; fileRef = C3276AD47A8138D2681136DF /* PointerPolicy.swift */; };
 		73DD7BAAD4CF3C30A2462C2D /* CleaningMode.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7641A43853665457B257B08F /* CleaningMode.swift */; };
 		756767038AF050832C5EBE54 /* ProbeModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = A731C20E401D50652C3ED845 /* ProbeModel.swift */; };
+		769D1AAA954363D50F3C49E5 /* AgentModeMapping.swift in Sources */ = {isa = PBXBuildFile; fileRef = 55832FF336228E8C4A741E53 /* AgentModeMapping.swift */; };
 		796084D3BFA74955BB380EDB /* ModeSafetyTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3D9CF792C67CC05EF0CE7C5C /* ModeSafetyTests.swift */; };
 		7AE1DEF4A3F34D1F1E7FCDEB /* SessionPolicy.swift in Sources */ = {isa = PBXBuildFile; fileRef = CBD2A29B0E7933C143885880 /* SessionPolicy.swift */; };
+		7D000AF9DB838FF0714771F0 /* main.swift in Sources */ = {isa = PBXBuildFile; fileRef = A92ECF746DB97BCB54163B54 /* main.swift */; };
 		8087ECC424B99428571ECDE1 /* AppLanguage.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6B4FF241D464AE41C6C890D2 /* AppLanguage.swift */; };
 		835BF1CCF9158F09A4467FB1 /* SessionMachine.swift in Sources */ = {isa = PBXBuildFile; fileRef = C2915391033595F39F7F2927 /* SessionMachine.swift */; };
 		868894A989112944F62F7B14 /* EscapeHold.swift in Sources */ = {isa = PBXBuildFile; fileRef = 06A0DA6757ACD17BE9EA47C1 /* EscapeHold.swift */; };
 		8D89345DED945B2AF8E979AD /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = 97F66546505785E2ED0B5A88 /* Localizable.xcstrings */; };
 		8F15A549E85ED454E5C9646F /* InfoPlist.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = 87E82629AD41424188F9E307 /* InfoPlist.xcstrings */; };
 		A50B4BB5063EE2F9CE376F95 /* Diagnostics.swift in Sources */ = {isa = PBXBuildFile; fileRef = 286AA2137DEF6BC1878837C9 /* Diagnostics.swift */; };
+		A887D6A2429C6129E3183EAE /* AgentSafety.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8C06DF97DE3BE0C58E64D7FE /* AgentSafety.swift */; };
 		AC5D6DF94393C7F231773AEF /* PanelSnapshots.swift in Sources */ = {isa = PBXBuildFile; fileRef = C218C4281DD1A6D3D37AF7E9 /* PanelSnapshots.swift */; };
+		AE77C2BFF4B250A5D4241E8B /* FushiCLI in Embed Dependencies */ = {isa = PBXBuildFile; fileRef = 81A3DD7C0642749FB319ACAC /* FushiCLI */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		B43463F7BB3B6BF0534D5ABF /* EmergencyGuard.swift in Sources */ = {isa = PBXBuildFile; fileRef = BE408DCD66C24B54B9758DB8 /* EmergencyGuard.swift */; };
 		BE4E7696F74EE4E624E2EA74 /* ExternalMouseMonitor.swift in Sources */ = {isa = PBXBuildFile; fileRef = BF54B2828E77F55CA7207062 /* ExternalMouseMonitor.swift */; };
 		BE8070D6477AA61918DCD546 /* SessionMachine.swift in Sources */ = {isa = PBXBuildFile; fileRef = C2915391033595F39F7F2927 /* SessionMachine.swift */; };
@@ -54,12 +64,39 @@
 		D5742A8F043A1D32B84ED9D9 /* HIDProbe.swift in Sources */ = {isa = PBXBuildFile; fileRef = D3CE1D56A2AE40A4BCAF1B6B /* HIDProbe.swift */; };
 		DD04A272393ED8A573625AAD /* PermissionGuideView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 80BDEC1579071F7A51FB0107 /* PermissionGuideView.swift */; };
 		DF06F2FFCC6F9A44AB1D4912 /* FushiApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA42856F4CD743D01668D2BD /* FushiApp.swift */; };
+		DFFAFD1BD2D203BE8F5570BB /* AgentSafetyTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3938578F651BE4B40B5E85AA /* AgentSafetyTests.swift */; };
 		E178328F8DC6C6FCF2FDCFC7 /* EscapeHold.swift in Sources */ = {isa = PBXBuildFile; fileRef = 06A0DA6757ACD17BE9EA47C1 /* EscapeHold.swift */; };
 		E5D76885D1E78AB4AF0263C2 /* TouchScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = C77979D1F55E90D09AAD5E71 /* TouchScreen.swift */; };
 		E9DD049205321FF8E8F657A1 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 0038C4D8CE5E4344DB2CDC07 /* Assets.xcassets */; };
 		EBB9768F11EE53FB655CCEBB /* SessionMachineTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = B32BC579A192A421D32A4774 /* SessionMachineTests.swift */; };
+		EDCCB9B9C20458BD6DA22ECF /* AgentSafety.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8C06DF97DE3BE0C58E64D7FE /* AgentSafety.swift */; };
+		F0B41C3EE00526BAAFD1DFA0 /* AgentModeMapping.swift in Sources */ = {isa = PBXBuildFile; fileRef = 55832FF336228E8C4A741E53 /* AgentModeMapping.swift */; };
 		F6AC56C7E9EB14B3448D44D3 /* LockViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = 82485686D3F1C05234153C67 /* LockViews.swift */; };
 /* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		4147CAED011F17E73AA138DB /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = F6EECD8F8C81BDE8FBDB1EEC /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 55FD002C35295AACCFB02747;
+			remoteInfo = FushiCLI;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		204C08F6C7B3D1955C3991FF /* Embed Dependencies */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = Contents/Helpers;
+			dstSubfolderSpec = 1;
+			files = (
+				AE77C2BFF4B250A5D4241E8B /* FushiCLI in Embed Dependencies */,
+			);
+			name = "Embed Dependencies";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
 		0038C4D8CE5E4344DB2CDC07 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
@@ -71,26 +108,33 @@
 		15EBEBFCAD0B8BD97A4672F8 /* SecureInputWatchTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SecureInputWatchTests.swift; sourceTree = "<group>"; };
 		1B664AEE4F53DA1D8BFEF1C9 /* PointerLocker.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PointerLocker.swift; sourceTree = "<group>"; };
 		1CBB383C52E6E563054241DA /* PointerPolicyTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PointerPolicyTests.swift; sourceTree = "<group>"; };
+		24BDC97453380AF6BBCFF360 /* AgentProtocol.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AgentProtocol.swift; sourceTree = "<group>"; };
 		286AA2137DEF6BC1878837C9 /* Diagnostics.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Diagnostics.swift; sourceTree = "<group>"; };
 		29B43EB3CEAF9CE40A7EC3DD /* AppModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppModel.swift; sourceTree = "<group>"; };
 		2AF103BE7B36930F6D5115AE /* ProbeRecorder.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProbeRecorder.swift; sourceTree = "<group>"; };
 		33C08722ECEE8C728E20CD8D /* ProbeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProbeView.swift; sourceTree = "<group>"; };
+		3938578F651BE4B40B5E85AA /* AgentSafetyTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AgentSafetyTests.swift; sourceTree = "<group>"; };
 		3D9CF792C67CC05EF0CE7C5C /* ModeSafetyTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ModeSafetyTests.swift; sourceTree = "<group>"; };
 		3DDB3AC2E6190BA14BE18D63 /* FushiProbe-Bridging-Header.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = "FushiProbe-Bridging-Header.h"; sourceTree = "<group>"; };
 		41FEDFF30A48C770F3F324BF /* TouchPadView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TouchPadView.swift; sourceTree = "<group>"; };
 		53562E471E05A85E313126E9 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		55832FF336228E8C4A741E53 /* AgentModeMapping.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AgentModeMapping.swift; sourceTree = "<group>"; };
+		5F815E8B6055C66372755105 /* AgentProtocolTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AgentProtocolTests.swift; sourceTree = "<group>"; };
 		67AE0F40ADC5D55E9B457BE2 /* EmergencyGuardTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EmergencyGuardTests.swift; sourceTree = "<group>"; };
 		6B4FF241D464AE41C6C890D2 /* AppLanguage.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppLanguage.swift; sourceTree = "<group>"; };
 		7641A43853665457B257B08F /* CleaningMode.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CleaningMode.swift; sourceTree = "<group>"; };
 		80BDEC1579071F7A51FB0107 /* PermissionGuideView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PermissionGuideView.swift; sourceTree = "<group>"; };
+		81A3DD7C0642749FB319ACAC /* FushiCLI */ = {isa = PBXFileReference; includeInIndex = 0; path = FushiCLI; sourceTree = BUILT_PRODUCTS_DIR; };
 		82485686D3F1C05234153C67 /* LockViews.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LockViews.swift; sourceTree = "<group>"; };
 		87E82629AD41424188F9E307 /* InfoPlist.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = InfoPlist.xcstrings; sourceTree = "<group>"; };
+		8C06DF97DE3BE0C58E64D7FE /* AgentSafety.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AgentSafety.swift; sourceTree = "<group>"; };
 		9569D0D05CB670CD61D0B2D1 /* HelpView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HelpView.swift; sourceTree = "<group>"; };
 		967266E60F9086337E8677BD /* KeyboardLocker.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KeyboardLocker.swift; sourceTree = "<group>"; };
 		97F66546505785E2ED0B5A88 /* Localizable.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = Localizable.xcstrings; sourceTree = "<group>"; };
 		985A09EAF6C81AF710AB1CA4 /* ScreenOverlayController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScreenOverlayController.swift; sourceTree = "<group>"; };
 		A731C20E401D50652C3ED845 /* ProbeModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProbeModel.swift; sourceTree = "<group>"; };
 		A8E74EDC661FC95138801449 /* MainView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MainView.swift; sourceTree = "<group>"; };
+		A92ECF746DB97BCB54163B54 /* main.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = main.swift; sourceTree = "<group>"; };
 		AA42856F4CD743D01668D2BD /* FushiApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FushiApp.swift; sourceTree = "<group>"; };
 		AAF329CE214DD12FDA9FD282 /* DirectionMockups.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DirectionMockups.swift; sourceTree = "<group>"; };
 		B32BC579A192A421D32A4774 /* SessionMachineTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SessionMachineTests.swift; sourceTree = "<group>"; };
@@ -114,6 +158,7 @@
 		F0389DE7B28F589E40923A59 /* FushiProbe.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = FushiProbe.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		F5A1239722E6C11D881E2570 /* EventTapProbe.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EventTapProbe.swift; sourceTree = "<group>"; };
 		FB7CA83D6866ADB53C72CAFA /* EventSender.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EventSender.swift; sourceTree = "<group>"; };
+		FC01E7C6DA5C892FA586247F /* AgentBridge.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AgentBridge.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXGroup section */
@@ -133,6 +178,8 @@
 		15B154270F0B646E6A25F922 /* FushiTests */ = {
 			isa = PBXGroup;
 			children = (
+				5F815E8B6055C66372755105 /* AgentProtocolTests.swift */,
+				3938578F651BE4B40B5E85AA /* AgentSafetyTests.swift */,
 				154579ED19FBCE7A480A53E1 /* AppLanguageTests.swift */,
 				67AE0F40ADC5D55E9B457BE2 /* EmergencyGuardTests.swift */,
 				3D9CF792C67CC05EF0CE7C5C /* ModeSafetyTests.swift */,
@@ -155,6 +202,7 @@
 		36834D2FCD914A4DC14B9C55 /* App */ = {
 			isa = PBXGroup;
 			children = (
+				FC01E7C6DA5C892FA586247F /* AgentBridge.swift */,
 				29B43EB3CEAF9CE40A7EC3DD /* AppModel.swift */,
 				286AA2137DEF6BC1878837C9 /* Diagnostics.swift */,
 				AAF329CE214DD12FDA9FD282 /* DirectionMockups.swift */,
@@ -169,7 +217,9 @@
 			isa = PBXGroup;
 			children = (
 				46A0B9878B3789E7F56E52EA /* Fushi */,
+				8446E5DF78C12DC491031984 /* FushiCLI */,
 				4337EB42BA16690F6909E82E /* FushiProbe */,
+				C8627F0A451D866FCFC44FC1 /* FushiShared */,
 			);
 			path = Sources;
 			sourceTree = "<group>";
@@ -231,6 +281,7 @@
 		7E147613A0BA4DABB3696E72 /* Core */ = {
 			isa = PBXGroup;
 			children = (
+				55832FF336228E8C4A741E53 /* AgentModeMapping.swift */,
 				6B4FF241D464AE41C6C890D2 /* AppLanguage.swift */,
 				7641A43853665457B257B08F /* CleaningMode.swift */,
 				06A0DA6757ACD17BE9EA47C1 /* EscapeHold.swift */,
@@ -239,6 +290,14 @@
 				CBD2A29B0E7933C143885880 /* SessionPolicy.swift */,
 			);
 			path = Core;
+			sourceTree = "<group>";
+		};
+		8446E5DF78C12DC491031984 /* FushiCLI */ = {
+			isa = PBXGroup;
+			children = (
+				A92ECF746DB97BCB54163B54 /* main.swift */,
+			);
+			path = FushiCLI;
 			sourceTree = "<group>";
 		};
 		86D784660BE56F47BCF97543 /* .claude */ = {
@@ -286,6 +345,15 @@
 			path = UI;
 			sourceTree = "<group>";
 		};
+		C8627F0A451D866FCFC44FC1 /* FushiShared */ = {
+			isa = PBXGroup;
+			children = (
+				24BDC97453380AF6BBCFF360 /* AgentProtocol.swift */,
+				8C06DF97DE3BE0C58E64D7FE /* AgentSafety.swift */,
+			);
+			path = FushiShared;
+			sourceTree = "<group>";
+		};
 		CAD0317BA09D82C0955F2B64 /* Lock */ = {
 			isa = PBXGroup;
 			children = (
@@ -313,6 +381,7 @@
 			isa = PBXGroup;
 			children = (
 				D9286EF09B36B3CDFC2681ED /* Fushi.app */,
+				81A3DD7C0642749FB319ACAC /* FushiCLI */,
 				F0389DE7B28F589E40923A59 /* FushiProbe.app */,
 				B657C6F66026CDA09BB17B34 /* FushiTests.xctest */,
 			);
@@ -322,6 +391,23 @@
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
+		55FD002C35295AACCFB02747 /* FushiCLI */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 837FBC028B0FFE2802F74675 /* Build configuration list for PBXNativeTarget "FushiCLI" */;
+			buildPhases = (
+				AA5FD2758D02554E63B7ADD1 /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = FushiCLI;
+			packageProductDependencies = (
+			);
+			productName = FushiCLI;
+			productReference = 81A3DD7C0642749FB319ACAC /* FushiCLI */;
+			productType = "com.apple.product-type.tool";
+		};
 		7FFEDDDDDFD66754B87462A6 /* FushiTests */ = {
 			isa = PBXNativeTarget;
 			buildConfigurationList = 941E4565482C7CE354B2C5EB /* Build configuration list for PBXNativeTarget "FushiTests" */;
@@ -345,10 +431,12 @@
 			buildPhases = (
 				485B3CF5D21C183ED9411B65 /* Sources */,
 				94CC1134491B56783B90C6A5 /* Resources */,
+				204C08F6C7B3D1955C3991FF /* Embed Dependencies */,
 			);
 			buildRules = (
 			);
 			dependencies = (
+				1456EF52EEC31A75729A46FE /* PBXTargetDependency */,
 			);
 			name = Fushi;
 			packageProductDependencies = (
@@ -384,6 +472,10 @@
 				BuildIndependentTargetsInParallel = YES;
 				LastUpgradeCheck = 1430;
 				TargetAttributes = {
+					55FD002C35295AACCFB02747 = {
+						DevelopmentTeam = "";
+						ProvisioningStyle = Manual;
+					};
 					7FFEDDDDDFD66754B87462A6 = {
 						DevelopmentTeam = "";
 						ProvisioningStyle = Manual;
@@ -418,6 +510,7 @@
 			projectRoot = "";
 			targets = (
 				A1CD590850DC8F8977F2F942 /* Fushi */,
+				55FD002C35295AACCFB02747 /* FushiCLI */,
 				CBFE79C36DD0CDBF302E89A3 /* FushiProbe */,
 				7FFEDDDDDFD66754B87462A6 /* FushiTests */,
 			);
@@ -451,6 +544,10 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				28DA163BE5F93D717461C876 /* AgentBridge.swift in Sources */,
+				F0B41C3EE00526BAAFD1DFA0 /* AgentModeMapping.swift in Sources */,
+				0B41170F5E09AD1C7079B855 /* AgentProtocol.swift in Sources */,
+				222488C68F96BD9482F6BD2D /* AgentSafety.swift in Sources */,
 				C0A09ADB1804ECB33FD606DE /* AppLanguage.swift in Sources */,
 				330537DDE74B7C3EE9220F48 /* AppModel.swift in Sources */,
 				23D3E614E435258FA5D0C291 /* Brand.swift in Sources */,
@@ -483,6 +580,11 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				769D1AAA954363D50F3C49E5 /* AgentModeMapping.swift in Sources */,
+				5CD997501AA9593E71A84C58 /* AgentProtocol.swift in Sources */,
+				239FA1BD2F370ADE741ADB20 /* AgentProtocolTests.swift in Sources */,
+				A887D6A2429C6129E3183EAE /* AgentSafety.swift in Sources */,
+				DFFAFD1BD2D203BE8F5570BB /* AgentSafetyTests.swift in Sources */,
 				8087ECC424B99428571ECDE1 /* AppLanguage.swift in Sources */,
 				24E099B891CDA70E89A00D3C /* AppLanguageTests.swift in Sources */,
 				73DD7BAAD4CF3C30A2462C2D /* CleaningMode.swift in Sources */,
@@ -515,7 +617,25 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		AA5FD2758D02554E63B7ADD1 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				484DA4D214E87B8581D4C991 /* AgentProtocol.swift in Sources */,
+				EDCCB9B9C20458BD6DA22ECF /* AgentSafety.swift in Sources */,
+				7D000AF9DB838FF0714771F0 /* main.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		1456EF52EEC31A75729A46FE /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 55FD002C35295AACCFB02747 /* FushiCLI */;
+			targetProxy = 4147CAED011F17E73AA138DB /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
 
 /* Begin XCBuildConfiguration section */
 		051ADB7A9D52417519393237 /* Debug */ = {
@@ -609,6 +729,21 @@
 			};
 			name = Release;
 		};
+		6D429E0E9AFDA22DD143889B /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				COMBINE_HIDPI_IMAGES = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.wlee717727.Fushi.cli;
+				PRODUCT_NAME = "fushi-cli";
+				SDKROOT = macosx;
+				SKIP_INSTALL = YES;
+			};
+			name = Debug;
+		};
 		7AA1E1C2E509364C721CCF36 /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
@@ -667,7 +802,7 @@
 				CODE_SIGN_STYLE = Manual;
 				COMBINE_HIDPI_IMAGES = YES;
 				COPY_PHASE_STRIP = NO;
-				CURRENT_PROJECT_VERSION = 7;
+				CURRENT_PROJECT_VERSION = 8;
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
 				DEVELOPMENT_TEAM = "";
 				ENABLE_APP_SANDBOX = NO;
@@ -686,7 +821,7 @@
 				GENERATE_INFOPLIST_FILE = NO;
 				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
 				MACOSX_DEPLOYMENT_TARGET = 14.0;
-				MARKETING_VERSION = 0.4.3;
+				MARKETING_VERSION = 0.5.0;
 				MTL_ENABLE_DEBUG_INFO = NO;
 				MTL_FAST_MATH = YES;
 				ONLY_ACTIVE_ARCH = NO;
@@ -696,6 +831,24 @@
 				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_OPTIMIZATION_LEVEL = "-O";
 				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		A56ABAFA92BC3B6A0904F88C /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_INJECT_BASE_ENTITLEMENTS = NO;
+				COMBINE_HIDPI_IMAGES = YES;
+				ENABLE_HARDENED_RUNTIME = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				OTHER_CODE_SIGN_FLAGS = "--identifier com.wlee717727.Fushi.cli --requirements $(SRCROOT)/signing/FushiCLI.req";
+				PRODUCT_BUNDLE_IDENTIFIER = com.wlee717727.Fushi.cli;
+				PRODUCT_NAME = "fushi-cli";
+				SDKROOT = macosx;
+				SKIP_INSTALL = YES;
 			};
 			name = Release;
 		};
@@ -739,7 +892,7 @@
 				CODE_SIGN_STYLE = Manual;
 				COMBINE_HIDPI_IMAGES = YES;
 				COPY_PHASE_STRIP = NO;
-				CURRENT_PROJECT_VERSION = 7;
+				CURRENT_PROJECT_VERSION = 8;
 				DEBUG_INFORMATION_FORMAT = dwarf;
 				DEVELOPMENT_TEAM = "";
 				ENABLE_APP_SANDBOX = NO;
@@ -764,7 +917,7 @@
 				GENERATE_INFOPLIST_FILE = NO;
 				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
 				MACOSX_DEPLOYMENT_TARGET = 14.0;
-				MARKETING_VERSION = 0.4.3;
+				MARKETING_VERSION = 0.5.0;
 				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
 				MTL_FAST_MATH = YES;
 				ONLY_ACTIVE_ARCH = NO;
@@ -794,6 +947,15 @@
 			buildConfigurations = (
 				C7E5022070A1D19CE20543B5 /* Debug */,
 				A2F3F216F4298AF89B2DB469 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		837FBC028B0FFE2802F74675 /* Build configuration list for PBXNativeTarget "FushiCLI" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				6D429E0E9AFDA22DD143889B /* Debug */,
+				A56ABAFA92BC3B6A0904F88C /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Debug;

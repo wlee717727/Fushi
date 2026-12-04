@@ -1772,6 +1772,40 @@
         }
       }
     },
+    "For AI agents and scripts": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Para agentes de IA y scripts"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AI エージェントとスクリプト向け"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AI 에이전트와 스크립트용"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "供 AI agent 与脚本使用"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "給 AI agent 與腳本使用"
+          }
+        }
+      }
+    },
     "From the menu bar you can start or end cleaning and open the main window or Settings.": {
       "localizations": {
         "es": {
@@ -1972,6 +2006,40 @@
           "stringUnit": {
             "state": "translated",
             "value": "拂拭只在清潔期間攔截輸入，結束後立刻放行，不會記錄你按了什麼。"
+          }
+        }
+      }
+    },
+    "Fushi includes a command-line tool, fushi-cli, so an AI agent or a script can start, end, and check cleaning without clicking. It is inside the app: Fushi.app/Contents/Helpers/fushi-cli.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fushi incluye una herramienta de línea de comandos, fushi-cli, para que un agente de IA o un script pueda iniciar, terminar y consultar la limpieza sin hacer clic. Está dentro de la app: Fushi.app/Contents/Helpers/fushi-cli."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fushi にはコマンドラインツール fushi-cli が入っています。AI エージェントやスクリプトが、クリックせずに清掃の開始・終了・状態の確認を行えます。場所はアプリの中です: Fushi.app/Contents/Helpers/fushi-cli。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fushi에는 명령줄 도구 fushi-cli가 들어 있어, AI 에이전트나 스크립트가 클릭하지 않고도 청소를 시작·종료하고 상태를 확인할 수 있습니다. 앱 안에 있습니다: Fushi.app/Contents/Helpers/fushi-cli."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "拂拭内置命令行工具 fushi-cli，让 AI agent 或脚本不用点按界面就能开始、结束清洁和查询状态。它包含在 App 里：Fushi.app/Contents/Helpers/fushi-cli。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "拂拭內建指令工具 fushi-cli，讓 AI agent 或腳本不用點畫面就能開始、結束清潔與查詢狀態。它包在 App 裡面：Fushi.app/Contents/Helpers/fushi-cli。"
           }
         }
       }
@@ -2622,6 +2690,40 @@
         }
       }
     },
+    "In Terminal, run that path followed by “help” to see the commands. Requests, results, and status are kept in ~/Library/Application Support/Fushi.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "En Terminal, ejecuta esa ruta seguida de “help” para ver los comandos. Las solicitudes, los resultados y el estado se guardan en ~/Library/Application Support/Fushi."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ターミナルで上記のパスに続けて「help」と入力して実行すると、コマンドの一覧が表示されます。リクエスト、結果、状態は ~/Library/Application Support/Fushi に保存されます。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "터미널에서 위 경로 뒤에 ‘help’를 붙여 실행하면 명령 목록을 볼 수 있습니다. 요청, 결과, 상태는 ~/Library/Application Support/Fushi에 저장됩니다."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在“终端”运行上面那个路径，后面加上“help”，可以查看所有指令。指令、结果和状态保存在 ~/Library/Application Support/Fushi。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在終端機執行上面那個路徑，後面加上「help」，可以看到所有指令。指令、結果與狀態存放在 ~/Library/Application Support/Fushi。"
+          }
+        }
+      }
+    },
     "In any mode, holding Esc for 3 s always ends cleaning (a 3‑2‑1 countdown appears). In Keyboard and Trackpad Cleaning you can hold “Hold 2 s to end cleaning” with the touch screen or an external mouse; in Full Lock, unplugging the external mouse unlocks immediately. Input always unlocks when time is up, and turning off Accessibility during cleaning releases the lock at once. As a last resort, holding the power button to force a shutdown always restores input.": {
       "localizations": {
         "es": {
@@ -2754,6 +2856,40 @@
           "stringUnit": {
             "state": "translated",
             "value": "時間一到一定會解鎖，就算忘了結束也沒關係"
+          }
+        }
+      }
+    },
+    "It cannot weaken any safeguard: the same 3-second countdown, permission checks, and automatic unlock apply. It cannot turn off the Esc exit or go past the 10-minute limit. After you end cleaning by hand, it cannot start cleaning again for 60 seconds.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No puede debilitar ninguna medida de seguridad: se aplican la misma cuenta atrás de 3 segundos, las comprobaciones de permisos y el desbloqueo automático. No puede desactivar la salida con Esc ni superar el límite de 10 minutos. Después de que termines la limpieza manualmente, no puede volver a iniciarla durante 60 segundos."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "安全のための仕組みを弱めることはできません。3 秒のカウントダウン、権限の確認、自動解除はそのまま適用されます。Esc による緊急終了をオフにしたり、10 分の上限を超えたりすることはできません。手動で清掃を終了したあとは、60 秒間、このツールから清掃を始めることはできません。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "안전 장치를 약화할 수 없습니다. 3초 카운트다운, 권한 확인, 자동 해제가 똑같이 적용됩니다. Esc 긴급 종료를 끄거나 10분 한도를 넘길 수 없습니다. 직접 청소를 끝낸 뒤에는 60초 동안 이 도구로 청소를 다시 시작할 수 없습니다."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "它不能削弱任何一道保险：同样有 3 秒倒计时、权限检查和自动解锁。它不能关闭长按 Esc 的紧急退出，也不能超过 10 分钟的上限。你亲手结束清洁之后，60 秒内它不能再次开始清洁。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "它不能削弱任何一道保險：一樣有 3 秒倒數、權限檢查與自動解鎖。它不能關掉長按 Esc 的緊急退出，也不能超過 10 分鐘的上限。你親手結束清潔之後，60 秒內它不能再次開始清潔。"
           }
         }
       }

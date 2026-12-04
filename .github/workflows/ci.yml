@@ -50,6 +50,14 @@ jobs:
               build -quiet
           done
 
+      - name: Check the bundled command-line tool
+        run: |
+          APP=build/DerivedData/Build/Products/Release/Fushi.app
+          test -x "$APP/Contents/Helpers/fushi-cli"
+          codesign --verify --deep --strict "$APP"
+          "$APP/Contents/Helpers/fushi-cli" help > /dev/null
+          "$APP/Contents/Helpers/fushi-cli" start keyboard --seconds 601 && exit 1 || test $? = 64
+
       - name: Check translations
         run: |
           set +e

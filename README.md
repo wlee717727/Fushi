@@ -65,6 +65,34 @@ Requirements: macOS 14 Sonoma or later. Universal app for Apple silicon and Inte
 
 Known limits: while a password field is active (macOS Secure Input), no app can lock the keyboard, so Fushi asks you to leave the field first. The power button and Touch ID are handled by the hardware and cannot be locked — avoid them while cleaning.
 
+## For AI agents and scripts (`fushi-cli`)
+
+Fushi ships a small command-line tool **inside the app**, so an AI agent or a script can drive it without clicking through the UI:
+
+```bash
+/Applications/Fushi.app/Contents/Helpers/fushi-cli help
+```
+
+| Command | What it does |
+|---|---|
+| `status` | Show what Fushi is doing (idle, countdown or cleaning; time left; permissions). Reads a status file, never blocks. |
+| `start <mode> [--seconds N]` | Start `screen`, `keyboard`, `keyboard-only`, `trackpad` or `all` after the usual 3 s countdown. |
+| `stop` | Cancel the countdown, or end cleaning and unlock. |
+| `set-duration <seconds>` | Change the default auto-unlock time (30–600, a multiple of 10). |
+| `selftest [--escape]` | While cleaning: confirm the locks are really active (with the keyboard locked, a harmless synthetic F19 must be blocked); `--escape` also confirms that holding Esc for 3 s ends cleaning. |
+| `wait <phase>` | Wait until the phase is `idle`, `countdown` or `cleaning`. |
+| `launch` | Open Fushi if it is not running (never starts cleaning). |
+
+Add `--dry-run` to `start`, `stop` or `set-duration` to check a request without doing anything. Output is JSON; exit codes are 0 ok, 1 refused, 2 no answer, 3 Fushi not running, 64 usage error.
+
+**How it works and why it is safe**
+
+- `fushi-cli` never touches the locks. It drops a small JSON request into `~/Library/Application Support/Fushi/inbox/`; the app itself validates and runs it through the same code path as the buttons (3 s countdown, permission checks, Secure Input checks, auto-unlock), then writes the answer to `results/` and its state to `status.json`.
+- A request cannot weaken any safeguard. There is no command that disables the Esc exit, skips the countdown, or goes past the 10-minute limit; anything invalid rejects the whole request with a reason. Two things go slightly beyond the buttons, both harmless: `--seconds` sets the auto-unlock time for one run (still 30–600, in steps of 10), and `selftest` makes Fushi send itself synthetic keys (F19, and Esc with `--escape`) — only when Fushi is certain to swallow them (keyboard lock active, or the black screen frontmost). Otherwise it reports that the check must be done by hand and sends nothing.
+- Requests older than 60 seconds are discarded, so a stale request can never lock the keyboard the next time the app opens. Only regular files up to 4 KB are read (symlinks are not followed), and each request runs at most once.
+- The folder is readable and writable only by your user. Any program already running as you could also write a request there. It can ask Fushi to start cleaning, but every start has the 3 s countdown and ends when you hold Esc for 3 s; after you end cleaning by hand, requests cannot start it again for 60 s, and requests may start at most 10 times per 10 minutes. To turn the entry off: `defaults write com.wlee717727.Fushi agent.enabled -bool NO`.
+- `selftest` cannot verify the physical built-in trackpad, touch screen or mouse (their hardware source cannot be faked); test those by hand.
+
 ## Privacy
 
 - Fushi blocks input only while cleaning. It **never records what you type** and has **no network access**.

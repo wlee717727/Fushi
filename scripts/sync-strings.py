@@ -81,10 +81,12 @@ fushi_catalog = json.load(open(os.path.join(ROOT, "Sources/Fushi/Resources/Local
 known = set(fushi_catalog["strings"].keys())
 SKIP = re.compile(r"Diagnostics\.log|Logger|print\(|systemImage|forKey|\.name =|#if DEBUG|named:|localizedCaseInsensitiveContains")
 literal = re.compile(r'"([A-Z][^"\\]*\s[^"\\]*)"')
+# 不檢查的檔案。AgentBridge.swift：回覆給 fushi-cli 的訊息是給程式讀的英文，刻意不翻譯
+NOT_LOCALIZED_FILES = ("DirectionMockups.swift", "PanelSnapshots.swift", "Diagnostics.swift", "AgentBridge.swift")
 warnings = []
 for dp, _, fs in os.walk(os.path.join(ROOT, "Sources/Fushi")):
     for f in fs:
-        if not f.endswith(".swift") or f in ("DirectionMockups.swift", "PanelSnapshots.swift", "Diagnostics.swift"):
+        if not f.endswith(".swift") or f in NOT_LOCALIZED_FILES:
             continue
         for n, line in enumerate(open(os.path.join(dp, f), encoding="utf-8"), 1):
             if line.strip().startswith("//") or SKIP.search(line):

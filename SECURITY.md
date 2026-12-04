@@ -24,6 +24,11 @@ Hold **Esc for 3 seconds**, wait for the auto-unlock, unplug the external mouse 
 Release builds enable the Hardened Runtime and carry no `get-task-allow` entitlement, so other processes cannot inject code into Fushi or attach a debugger to borrow its Accessibility permission. Known limitation: builds are ad-hoc signed and identified by bundle ID only; fully preventing another app from impersonating Fushi would require Developer ID signing and notarization.
 Release 版開啟強化執行環境 (Hardened Runtime)、不帶 `get-task-allow`，其他程式無法把程式碼塞進拂拭或用除錯器附加來借用「輔助使用」權限。已知限制：目前是 ad-hoc 簽章、只用 Bundle ID 識別；要完全防止別的 App 冒充拂拭，需要 Developer ID 簽章與公證。
 
+## Command-line entry / 指令入口
+
+`fushi-cli` (inside the app) only files requests; the app validates and runs them through the same path as the buttons. No request can disable the Esc exit, skip the countdown or exceed the 10-minute limit; requests older than 60 seconds are discarded; after you end cleaning by hand, requests cannot start it again for 60 seconds (at most 10 starts per 10 minutes). The self-test sends synthetic keys (F19, Esc) only when Fushi itself is certain to swallow them. A way to make a request weaken a safeguard, lock you out, or reach another app is a vulnerability — please report it. Turn the entry off with `defaults write com.wlee717727.Fushi agent.enabled -bool NO`.
+包在 App 裡的 `fushi-cli` 只負責送出申請單，由 App 驗證後走和按鈕相同的路執行。任何申請單都不能關掉長按 Esc、略過倒數或超過 10 分鐘上限；超過 60 秒的申請單一律作廢；你親手結束清潔後 60 秒內，申請單不能再開始 (10 分鐘內最多開始 10 次)。自我檢查的假按鍵 (F19、Esc) 只在確定會被拂拭自己吃掉時才送。如果有辦法讓申請單削弱任何一道保險、讓你用不了電腦，或影響到別的 App，那就是漏洞，請回報。關閉方式：`defaults write com.wlee717727.Fushi agent.enabled -bool NO`。
+
 ## Supported versions / 支援版本
 
 Only the latest release receives fixes. / 只修正最新版本。

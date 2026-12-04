@@ -11,7 +11,7 @@ import json, os, re, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 SRC_DIRS = ["Sources/Fushi", "Sources/FushiProbe"]
-SKIP_FILES = {"DirectionMockups.swift", "PanelSnapshots.swift", "Diagnostics.swift"}
+SKIP_FILES = {"DirectionMockups.swift", "PanelSnapshots.swift", "Diagnostics.swift", "AgentBridge.swift"}
 SKIP_LINE = re.compile(r"Diagnostics\.log\(|\.name = |Logger\(|print\(")
 CJK = re.compile(r"[㐀-鿿　-〿＀-￯]")
 

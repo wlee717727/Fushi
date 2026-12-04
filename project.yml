@@ -10,8 +10,8 @@ options:
 
 settings:
   base:
-    MARKETING_VERSION: 0.4.3
-    CURRENT_PROJECT_VERSION: 7
+    MARKETING_VERSION: 0.5.0
+    CURRENT_PROJECT_VERSION: 8
     SWIFT_VERSION: "5.0"
     # 最低支援 macOS 14 Sonoma；通用版 (Apple Silicon＋Intel)，沒有觸控螢幕的 Mac 也能用
     MACOSX_DEPLOYMENT_TARGET: "14.0"
@@ -41,6 +41,16 @@ targets:
     platform: macOS
     sources:
       - path: Sources/Fushi
+      - path: Sources/FushiShared
+    # 給 AI agent 用的指令入口：包進 Fushi.app/Contents/Helpers/fushi-cli，跟著 App 一起簽章、一起走
+    dependencies:
+      - target: FushiCLI
+        embed: true
+        # 複製時不重簽：fushi-cli 在自己的 target 用自己的身分簽好 (重簽會套用 App 的簽章需求，身分對不上)
+        codeSign: false
+        copy:
+          destination: wrapper
+          subpath: Contents/Helpers
     settings:
       base:
         PRODUCT_NAME: Fushi
@@ -79,6 +89,24 @@ targets:
         NSHumanReadableCopyright: Wipe it diligently, and let no dust gather.
         NSSupportsAutomaticTermination: false
         NSSupportsSuddenTermination: false
+
+  FushiCLI:
+    type: tool
+    platform: macOS
+    sources:
+      - path: Sources/FushiCLI
+      - path: Sources/FushiShared
+    settings:
+      base:
+        PRODUCT_NAME: fushi-cli
+        PRODUCT_BUNDLE_IDENTIFIER: com.wlee717727.Fushi.cli
+        SKIP_INSTALL: YES
+      configs:
+        Release:
+          # 指令列工具沒有 Info.plist，簽章身分要自己指定
+          OTHER_CODE_SIGN_FLAGS: --identifier com.wlee717727.Fushi.cli --requirements $(SRCROOT)/signing/FushiCLI.req
+          ENABLE_HARDENED_RUNTIME: YES
+          CODE_SIGN_INJECT_BASE_ENTITLEMENTS: NO
 
   FushiProbe:
     type: application
@@ -121,6 +149,7 @@ targets:
     sources:
       - path: Sources/Fushi/Core
       - path: Sources/Fushi/Lock/EmergencyGuard.swift
+      - path: Sources/FushiShared
       - path: Tests/FushiTests
     settings:
       base:

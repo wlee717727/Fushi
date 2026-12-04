@@ -45,8 +45,12 @@ final class KeyboardLocker: @unchecked Sendable {
             isTapHealthy: { [weak self] in self?.tapHealthy() ?? true })
     }
 
-    /// 目前擋下的事件數量 (只用於顯示，不記錄內容)
-    private(set) var blockedCount = 0
+    /// 目前擋下的事件數量 (只計數，不記錄內容)。攔截執行緒寫、主執行緒讀，所以用鎖保護
+    private var _blockedCount = 0
+    var blockedCount: Int {
+        lock.lock(); defer { lock.unlock() }
+        return _blockedCount
+    }
 
     // 回呼函式：主執行緒設定、攔截執行緒讀取，所以放在加鎖的盒子裡
     private let _onEmergencyExit = Locked<(() -> Void)?>(nil)
@@ -107,7 +111,7 @@ final class KeyboardLocker: @unchecked Sendable {
         self.deadlineUptime = ProcessInfo.processInfo.systemUptime + remaining
         self.active = true
         self.draining = false
-        self.blockedCount = 0
+        self._blockedCount = 0
         lock.unlock()
 
         // 專用執行緒：把攔截加到這條執行緒的 RunLoop 再開始跑。
@@ -250,7 +254,7 @@ final class KeyboardLocker: @unchecked Sendable {
                 if type == .keyDown, emergency.escDown() { notifyHold(true) }
                 if type == .keyUp, emergency.escUp() { notifyHold(false) }
             }
-            blockedCount &+= 1
+            lock.lock(); _blockedCount &+= 1; lock.unlock()
             notifyBlocked(type)
             return nil
         }
@@ -258,7 +262,7 @@ final class KeyboardLocker: @unchecked Sendable {
             // 功能鍵 (亮度、音量、媒體) 擋下；滑鼠按鍵狀態 (子類型 7) 放行
             let subtype = NSEvent(cgEvent: event)?.subtype.rawValue ?? 0
             if subtype == Self.auxMouseButtonsSubtype { return pass }
-            blockedCount &+= 1
+            lock.lock(); _blockedCount &+= 1; lock.unlock()
             notifyBlocked(type)
             return nil
         }

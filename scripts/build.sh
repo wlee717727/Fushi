@@ -65,6 +65,12 @@ check_signing() {
 for app in Fushi FushiProbe; do
     check_signing "$DERIVED/Build/Products/Release/$app.app" "$app"
 done
+# 包在 App 裡的指令工具 (給 AI agent 用) 一定要在，而且一樣要合格
+cli="$DERIVED/Build/Products/Release/Fushi.app/Contents/Helpers/fushi-cli"
+if [ ! -x "$cli" ]; then
+    echo "  ⚠️ Fushi.app 裡沒有 Contents/Helpers/fushi-cli"; exit 1
+fi
+check_signing "$cli" "fushi-cli"
 
 # 偵測工具 FushiProbe 是開發用的，平常只編譯 (確保程式碼沒壞)、不複製出來；
 # 需要量測時執行：FUSHI_COPY_PROBE=1 scripts/build.sh

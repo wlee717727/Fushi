@@ -58,6 +58,12 @@ struct HelpView: View {
                     HelpBullet("Turn on “Start the last mode when Fushi opens” in Settings, and opening the app starts the countdown right away.")
                 }
 
+                HelpSection(title: "For AI agents and scripts", symbol: "terminal") {
+                    HelpBullet("Fushi includes a command-line tool, fushi-cli, so an AI agent or a script can start, end, and check cleaning without clicking. It is inside the app: Fushi.app/Contents/Helpers/fushi-cli.")
+                    HelpBullet("It cannot weaken any safeguard: the same 3-second countdown, permission checks, and automatic unlock apply. It cannot turn off the Esc exit or go past the 10-minute limit. After you end cleaning by hand, it cannot start cleaning again for 60 seconds.")
+                    HelpBullet("In Terminal, run that path followed by “help” to see the commands. Requests, results, and status are kept in ~/Library/Application Support/Fushi.")
+                }
+
                 HelpSection(title: "Keyboard shortcuts", symbol: "command") {
                     HelpShortcut(keys: "Return", text: "Start cleaning (main window)")
                     HelpShortcut(keys: "Esc", text: "Cancel countdown (main window)")
