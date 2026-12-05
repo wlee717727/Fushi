@@ -8,7 +8,7 @@ final class ModeSafetyTests: XCTestCase {
         XCTAssertTrue(CleaningMode.deckC(.keyboardAndTrackpad).escapeNeedsEventTap)
         XCTAssertTrue(CleaningMode.deckC(.trackpad).escapeNeedsEventTap, "只鎖觸控板：Esc 靠攔截器，安全輸入時收不到")
         XCTAssertTrue(CleaningMode.all.escapeNeedsEventTap)
-        XCTAssertFalse(CleaningMode.screenB.escapeNeedsEventTap, "螢幕清潔：全黑視窗自己收得到 Esc，不受安全輸入影響")
+        XCTAssertTrue(CleaningMode.screenB.escapeNeedsEventTap, "螢幕清潔也鎖整個鍵盤，Esc 由攔截器偵測")
     }
 
     /// 需要攔截器的模式一定也需要「輔助使用」權限 (兩個判斷不能互相矛盾)
@@ -34,5 +34,17 @@ final class ModeSafetyTests: XCTestCase {
     func testOverlayEscapeIsSlightlyLaterThanTap() {
         XCTAssertGreaterThan(SessionPolicy.overlayEscapeSeconds, SessionPolicy.emergencyEscapeSeconds)
         XCTAssertLessThanOrEqual(SessionPolicy.overlayEscapeSeconds - SessionPolicy.emergencyEscapeSeconds, 0.5)
+    }
+
+    /// 使用者定案：任何清潔模式下整個鍵盤都沒有作用，只有長按 Esc 3 秒能解鎖
+    func testEveryModeLocksTheWholeKeyboard() {
+        let modes: [CleaningMode] = [.screenB, .all] + DeckTarget.allCases.map { .deckC($0) }
+        for mode in modes {
+            XCTAssertTrue(mode.locksKeyboard, "\(mode.storageValue) 沒有鎖鍵盤")
+            XCTAssertTrue(mode.needsAccessibility, "\(mode.storageValue)")
+        }
+        for kind in ModeKind.allCases {
+            XCTAssertTrue(kind.cleaningMode(keyboardAlsoLocksTrackpad: false).locksKeyboard, "\(kind.rawValue)")
+        }
     }
 }

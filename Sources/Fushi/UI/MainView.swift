@@ -17,7 +17,7 @@ extension ModeKind {
         switch self {
         case .screen: return TouchScreen.isPresent ? "The screen goes black and touch is off." : "The screen goes black and clicks do nothing."
         case .keyboard: return "Every key is paused."
-        case .trackpad: return "The built-in trackpad is paused."
+        case .trackpad: return "The built-in trackpad and every key are paused."
         case .all: return "The screen goes black. Only an external mouse works."
         }
     }
@@ -41,8 +41,8 @@ extension ModeKind {
         }
     }
 
-    /// 這一頁需要「輔助使用」權限嗎 (螢幕清潔不需要)
-    var needsAccessibility: Bool { self != .screen }
+    /// 這一頁需要「輔助使用」權限嗎：全部都要 (每個模式都要鎖住整個鍵盤)
+    var needsAccessibility: Bool { true }
 }
 
 // MARK: - 依語言自動調整視窗大小
@@ -281,8 +281,11 @@ private struct ModePage: View {
         case .screen:
             // 四頁同樣的結構：「會鎖住」＋「怎麼結束」，切換時對齊、不會有一頁特別空
             SectionTitle("What gets locked")
-            BrandStepCard(symbol: "hand.point.up.left", title: TouchScreen.isPresent ? "Screen touch" : "Screen clicks",
-                          trailing: .locked)
+            VStack(spacing: 8) {
+                BrandStepCard(symbol: "hand.point.up.left", title: TouchScreen.isPresent ? "Screen touch" : "Screen clicks",
+                              trailing: .locked)
+                BrandStepCard(symbol: "keyboard", title: "Keyboard", trailing: .locked)
+            }
             SectionTitle("How to finish")
             BrandStepCard(symbol: "escape", title: "Hold Esc for 3 s")
         case .keyboard:
@@ -295,7 +298,10 @@ private struct ModePage: View {
             finishCards
         case .trackpad:
             SectionTitle("What gets locked")
-            BrandStepCard(symbol: "rectangle.and.hand.point.up.left", title: "Built-in trackpad", trailing: .locked)
+            VStack(spacing: 8) {
+                BrandStepCard(symbol: "rectangle.and.hand.point.up.left", title: "Built-in trackpad", trailing: .locked)
+                BrandStepCard(symbol: "keyboard", title: "Keyboard", trailing: .locked)
+            }
             finishCards
         case .all:
             SectionTitle("What gets locked")

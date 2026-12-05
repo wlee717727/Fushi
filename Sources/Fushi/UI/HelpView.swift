@@ -30,7 +30,8 @@ struct HelpView: View {
                     HelpBullet("Taps on the touch screen land on the black screen and press nothing.")
                     HelpBullet("When you touch the keyboard, trackpad, or mouse, a gold glow slowly breathes around the edges to show the Mac is still on. No buttons appear, so wiping the screen can’t press anything.")
                     HelpBullet("To end: hold Esc for 3 s (a 3‑2‑1 countdown appears), or wait for the automatic unlock.")
-                    HelpBullet("No permission needed.")
+                    HelpBullet("Every key and shortcut is locked too (including ⌘Tab and ⌘Space); only holding Esc for 3 s works.")
+                    HelpBullet("Requires Accessibility permission.")
                 }
 
                 HelpSection(title: "Keyboard Cleaning", symbol: "keyboard") {
@@ -41,7 +42,7 @@ struct HelpView: View {
                 }
 
                 HelpSection(title: "Trackpad Cleaning", symbol: "rectangle.and.hand.point.up.left") {
-                    HelpBullet("Only the Mac’s built-in trackpad is locked (moving, clicking, gestures). The keyboard, external mice, and the touch screen keep working.")
+                    HelpBullet("The Mac’s built-in trackpad (moving, clicking, gestures) and every key are locked. External mice and the touch screen keep working.")
                     HelpBullet("To end, hold “Hold 2 s to end cleaning” with the touch screen or an external mouse, or hold Esc for 3 s.")
                     HelpBullet("Requires Accessibility permission.")
                 }
@@ -72,7 +73,7 @@ struct HelpView: View {
                     HelpShortcut(keys: "Hold Esc for 3 s", text: "Emergency exit: ends any cleaning mode")
                     HelpShortcut(keys: "⌘ ,", text: "Open Settings")
                     HelpShortcut(keys: "⌘ ?", text: "Open Help")
-                    HelpShortcut(keys: "⌘ Q", text: "Quit Fushi (disabled during screen cleaning to avoid accidents)")
+                    HelpShortcut(keys: "⌘ Q", text: "Quit Fushi (disabled during cleaning to avoid accidents)")
                 }
 
                 HelpSection(title: "Safety", symbol: "checkmark.shield") {

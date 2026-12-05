@@ -1568,6 +1568,40 @@
         }
       }
     },
+    "Every key and shortcut is locked too (including ⌘Tab and ⌘Space); only holding Esc for 3 s works.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "También se bloquean todas las teclas y atajos (incluidos ⌘Tab y ⌘Espacio); solo funciona mantener pulsada Esc 3 s."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "すべてのキーとショートカット (⌘Tab、⌘Space を含む) もロックします。Esc を 3 秒押したときだけ反応します。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "모든 키와 단축키(⌘Tab, ⌘Space 포함)도 잠깁니다. Esc를 3초 누를 때만 작동합니다."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "所有按键与快捷键也一并锁住 (包括 ⌘Tab、⌘Space)，只有长按 Esc 3 秒有作用。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "所有按鍵與快速鍵也一併鎖住 (包含 ⌘Tab、⌘Space)，只有長按 Esc 3 秒有作用。"
+          }
+        }
+      }
+    },
     "Every key is paused.": {
       "localizations": {
         "es": {
@@ -3676,36 +3710,36 @@
         }
       }
     },
-    "Needed for Keyboard Cleaning, Trackpad Cleaning, and Full Lock: blocks input before it reaches other apps.": {
+    "Needed for every cleaning mode: blocks every key and shortcut before it reaches other apps.": {
       "localizations": {
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Necesario para Limpiar teclado, Limpiar trackpad y Bloqueo total: bloquea la entrada antes de que llegue a otras apps."
+            "value": "Necesario para todos los modos de limpieza: bloquea cada tecla y atajo antes de que llegue a otras apps."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "キーボードの清掃、トラックパッドの清掃、すべてロックに必要です：入力が他の アプリ に届く前にブロックします。"
+            "value": "すべての清掃モードに必要です：キーやショートカットが他の アプリ に届く前にブロックします。"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "키보드 청소, 트랙패드 청소, 모두 잠그기에 필요: 입력이 다른 앱에 전달되기 전에 막습니다."
+            "value": "모든 청소 모드에 필요: 키와 단축키가 다른 앱에 전달되기 전에 막습니다."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "键盘清洁、触控板清洁与全部锁定需要：在输入送到其他 App 之前把它挡下来。"
+            "value": "所有清洁模式都需要：在按键送到其他 App 之前先挡下来。"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "鍵盤清潔、觸控板清潔與全部鎖定需要：在輸入送到其他 App 之前把它擋下來。"
+            "value": "所有清潔模式都需要：在按鍵送到其他 App 之前先擋下來。"
           }
         }
       }
@@ -3914,40 +3948,6 @@
         }
       }
     },
-    "No permission needed.": {
-      "localizations": {
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "No necesita permisos."
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "権限は不要です。"
-          }
-        },
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "권한이 필요 없습니다."
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "不需要任何权限。"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "不需要任何權限。"
-          }
-        }
-      }
-    },
     "No. The power button and Touch ID are handled directly by the hardware and the system; no app can block them. Avoid the power button / Touch ID at the top right while cleaning so the Mac doesn’t sleep or shut down.": {
       "localizations": {
         "es": {
@@ -4012,40 +4012,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "好"
-          }
-        }
-      }
-    },
-    "Only the Mac’s built-in trackpad is locked (moving, clicking, gestures). The keyboard, external mice, and the touch screen keep working.": {
-      "localizations": {
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Solo se bloquea el trackpad integrado del Mac (movimiento, clics, gestos). El teclado, los ratones externos y la pantalla táctil siguen funcionando."
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Mac の内蔵トラックパッドだけをロックします (移動、クリック、ジェスチャ)。キーボード、外付けマウス、タッチスクリーンは使えます。"
-          }
-        },
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Mac의 내장 트랙패드만 잠급니다(이동, 클릭, 제스처). 키보드, 외장 마우스, 터치스크린은 계속 쓸 수 있습니다."
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "只锁 Mac 内置的触控板 (移动、点按、手势)；键盘、外接鼠标、触摸屏照常可用。"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "只鎖 Mac 內建的觸控板 (移動、點按、手勢)；鍵盤、外接滑鼠、觸控螢幕照常可用。"
           }
         }
       }
@@ -4424,36 +4390,36 @@
         }
       }
     },
-    "Quit Fushi (disabled during screen cleaning to avoid accidents)": {
+    "Quit Fushi (disabled during cleaning to avoid accidents)": {
       "localizations": {
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Salir de Fushi (desactivado durante la limpieza de pantalla para evitar accidentes)"
+            "value": "Salir de Fushi (desactivado durante la limpieza para evitar accidentes)"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "Fushi を終了 (画面の清掃中は誤操作防止のため無効)"
+            "value": "Fushi を終了 (清掃中は誤操作防止のため無効)"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "Fushi 종료(화면 청소 중에는 실수 방지를 위해 비활성화)"
+            "value": "Fushi 종료(청소 중에는 실수 방지를 위해 비활성화)"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "退出拂拭 (屏幕清洁中无效，避免误触)"
+            "value": "退出拂拭 (清洁中无效，避免误触)"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "結束拂拭 (螢幕清潔中無效，避免誤觸)"
+            "value": "結束拂拭 (清潔中無效，避免誤觸)"
           }
         }
       }
@@ -4763,40 +4729,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "螢幕清潔"
-          }
-        }
-      }
-    },
-    "Screen cleaning needs no permission. This page updates as soon as you turn it on.": {
-      "localizations": {
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Limpiar pantalla no necesita permisos. Esta página se actualiza en cuanto lo activas."
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "画面の清掃には権限は不要です。オンにするとこのページはすぐに更新されます。"
-          }
-        },
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "화면 청소에는 권한이 필요 없습니다. 켜면 이 페이지가 바로 업데이트됩니다."
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "屏幕清洁不需要任何权限。打开后这一页会自动更新。"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "螢幕清潔不需要任何權限。勾選後這一頁會自動更新。"
           }
         }
       }
@@ -5617,36 +5549,70 @@
         }
       }
     },
-    "The built-in trackpad is paused.": {
+    "The Mac’s built-in trackpad (moving, clicking, gestures) and every key are locked. External mice and the touch screen keep working.": {
       "localizations": {
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "El trackpad integrado queda en pausa."
+            "value": "Se bloquean el trackpad integrado del Mac (movimiento, clics, gestos) y todas las teclas. Los ratones externos y la pantalla táctil siguen funcionando."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "内蔵トラックパッドを一時停止します。"
+            "value": "Mac の内蔵トラックパッド (移動、クリック、ジェスチャ) とすべてのキーをロックします。外付けマウスとタッチスクリーンは使えます。"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "내장 트랙패드가 일시 정지됩니다."
+            "value": "Mac의 내장 트랙패드(이동, 클릭, 제스처)와 모든 키를 잠급니다. 외장 마우스와 터치스크린은 계속 쓸 수 있습니다."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "内置触控板暂时失效。"
+            "value": "锁住 Mac 内置的触控板 (移动、点按、手势) 与所有按键；外接鼠标、触摸屏照常可用。"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "內建觸控板暫停作用。"
+            "value": "鎖住 Mac 內建的觸控板 (移動、點按、手勢) 與所有按鍵；外接滑鼠、觸控螢幕照常可用。"
+          }
+        }
+      }
+    },
+    "The built-in trackpad and every key are paused.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "El trackpad integrado y todas las teclas quedan en pausa."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "内蔵トラックパッドとすべてのキーを一時停止します。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "내장 트랙패드와 모든 키가 일시 정지됩니다."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "内置触控板与所有按键暂时失效。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "內建觸控板與所有按鍵暫停作用。"
           }
         }
       }
@@ -5821,6 +5787,40 @@
         }
       }
     },
+    "This page updates as soon as you turn it on.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Esta página se actualiza en cuanto lo activas."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "オンにするとこのページはすぐに更新されます。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "켜면 이 페이지가 바로 업데이트됩니다."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "打开后这一页会自动更新。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "勾選後這一頁會自動更新。"
+          }
+        }
+      }
+    },
     "To end, hold “Hold 2 s to end cleaning” with the touch screen or an external mouse, or hold Esc for 3 s.": {
       "localizations": {
         "es": {
@@ -5919,40 +5919,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "觸控板清潔"
-          }
-        }
-      }
-    },
-    "Trackpad locked": {
-      "localizations": {
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Trackpad bloqueado"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "トラックパッドをロック中"
-          }
-        },
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "트랙패드 잠김"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "触控板已锁定"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "觸控板已鎖定"
           }
         }
       }

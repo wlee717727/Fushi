@@ -30,9 +30,9 @@ On a MacBook Pro with Touch display, wiping the PROLED XDR Display taps buttons,
 
 | Mode | What it locks | How to finish |
 |---|---|---|
-| **Screen Cleaning** | The screen goes black; taps on the touch screen press nothing | Hold <kbd>Esc</kbd> for 3 s, or wait |
+| **Screen Cleaning** | The screen goes black; taps on the touch screen press nothing; every key and shortcut (including ⌘Tab) is locked too | Hold <kbd>Esc</kbd> for 3 s, or wait |
 | **Keyboard Cleaning** | Every key, including brightness, volume and media keys. "Also lock the trackpad" is on by default | Hold the red button for 2 s with the touch screen or a mouse |
-| **Trackpad Cleaning** | Only the built-in trackpad; the keyboard and external mice keep working | Hold the red button with the touch screen or an external mouse |
+| **Trackpad Cleaning** | The built-in trackpad + every key; external mice keep working | Hold the red button with the touch screen or an external mouse |
 | **Full Lock** | Black screen + keyboard + trackpad + touch screen; only an external mouse works | Move the mouse and hold the red button — or **unplug the mouse to unlock instantly** |
 
 <p align="center">
@@ -59,7 +59,7 @@ While the screen is black, touching the keyboard or trackpad makes a gold glow b
 1. Download the latest `Fushi-…-macOS-Universal.zip` from [Releases](../../releases) and unzip it.
 2. Move **Fushi.app** to Applications and open it.
    Fushi is not notarized by Apple (it is a free open-source app). If macOS blocks it, open **System Settings › Privacy & Security** and click **Open Anyway**.
-3. For keyboard, trackpad and full-lock cleaning, allow **Accessibility** when Fushi asks (System Settings › Privacy & Security › Accessibility). Screen cleaning needs no permission.
+3. Allow **Accessibility** when Fushi asks (System Settings › Privacy & Security › Accessibility). Every mode needs it: while cleaning, the whole keyboard (every shortcut included) does nothing, and only holding <kbd>Esc</kbd> for 3 s unlocks.
 
 Requirements: macOS 14 Sonoma or later. Universal app for Apple silicon and Intel; tested on Apple silicon.
 

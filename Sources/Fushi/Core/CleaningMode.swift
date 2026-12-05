@@ -20,7 +20,8 @@ enum DeckTarget: String, CaseIterable, Sendable {
         }
     }
 
-    var locksKeyboard: Bool { self != .trackpad }
+    /// 清潔時整個鍵盤一律鎖住 (只有長按 Esc 3 秒能解鎖)：只清觸控板時，手掌一樣會壓到鍵盤
+    var locksKeyboard: Bool { true }
     var locksTrackpad: Bool { self != .keyboard }
 }
 
@@ -57,18 +58,13 @@ enum CleaningMode: Hashable, Sendable {
         }
     }
 
-    /// 會鎖鍵盤的模式
-    var locksKeyboard: Bool {
-        switch self {
-        case .screenB: return false
-        case .deckC(let target): return target.locksKeyboard
-        case .all: return true
-        }
-    }
+    /// 會鎖鍵盤的模式：全部。
+    /// 清潔時手掌一定會壓到鍵盤，任何按鍵、組合鍵 (⌘Tab、⌘Space、⌃⌘Q…) 都不可以有作用，
+    /// 只有長按 Esc 3 秒能解鎖。螢幕清潔也一樣 (全黑視窗擋不住 ⌘Tab 這類系統快速鍵，要靠底層攔截)。
+    var locksKeyboard: Bool { true }
 
-    /// 長按 Esc 要靠事件攔截器才收得到的模式 (鎖鍵盤或鎖觸控板)。
+    /// 長按 Esc 要靠事件攔截器才收得到的模式 (鎖鍵盤或鎖觸控板，目前是全部模式)。
     /// 別的 App 打開「安全輸入」(密碼欄位) 時攔截器收不到按鍵，所以這些模式不能開始，清潔中也要結束。
-    /// 螢幕清潔不算：全黑視窗在前景，自己收得到 Esc。
     var escapeNeedsEventTap: Bool {
         locksKeyboard || locksTrackpad
     }

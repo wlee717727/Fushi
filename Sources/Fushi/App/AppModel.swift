@@ -478,7 +478,6 @@ final class AppModel: ObservableObject {
         case .screenB:
             overlay.show()
             installOverlayMonitors()
-            startScreenEscapeGuard(deadline: deadline)
         case .deckC(let target):
             hud.show(DeckLockHUD(model: self, target: target))
         case .all:
@@ -496,22 +495,6 @@ final class AppModel: ObservableObject {
                 }
             }
         }
-    }
-
-    /// 螢幕清潔的第二道 Esc 保險：有「輔助使用」權限時，另外用底層監聽看長按 Esc 3 秒 (只看按鍵、什麼都不擋)。
-    /// 全黑視窗自己的按鍵處理要靠拂拭在前景；萬一前景被系統對話框搶走又搶不回來，
-    /// 按鍵會送到別的 App，長按 Esc 就收不到。底層監聽不受前景影響，也不經過主執行緒。
-    /// 這是「多一道」而不是「取代」：全黑視窗照常自己計時 (handleOverlayKey)，
-    /// 因為底層監聽也有收不到的時候 (別的 App 開著安全輸入、按鍵來自遠端控制)。
-    /// 沒有權限或啟動失敗時就只有全黑視窗那一道 (螢幕清潔本來就不需要權限)。
-    private func startScreenEscapeGuard(deadline: Date) {
-        guard permissions.accessibility else { return }
-        pointerLocker.onPermissionLost = {
-            // 螢幕清潔不靠這個權限上鎖：權限被關掉只是少一道保險，全黑視窗那一道還在，不結束清潔
-            Diagnostics.log("螢幕清潔：輔助使用權限被撤銷，Esc 只剩全黑視窗處理")
-        }
-        let started = pointerLocker.start(policy: .watchEscapeOnly, until: deadline)
-        Diagnostics.log("螢幕清潔：Esc 底層監聽\(started ? "已啟動" : "無法啟動，只由全黑視窗處理")")
     }
 
     /// 鎖鍵盤或鎖觸控板期間每 0.2 秒檢查一次：有 App 打開了「安全輸入」(例如跳出密碼視窗)，

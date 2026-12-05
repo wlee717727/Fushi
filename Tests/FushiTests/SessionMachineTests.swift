@@ -53,10 +53,10 @@ final class SessionMachineTests: XCTestCase {
         XCTAssertTrue(CleaningMode.screenB.usesBlackScreen)
         XCTAssertTrue(CleaningMode.all.usesBlackScreen)
         XCTAssertFalse(CleaningMode.deckC(.keyboard).usesBlackScreen)
-        XCTAssertFalse(CleaningMode.screenB.needsAccessibility, "B 面不需要任何權限")
+        XCTAssertTrue(CleaningMode.screenB.needsAccessibility, "B 面也要鎖整個鍵盤，需要輔助使用")
         XCTAssertTrue(CleaningMode.deckC(.trackpad).needsAccessibility, "鎖觸控板也需要輔助使用")
         XCTAssertTrue(CleaningMode.deckC(.trackpad).locksTrackpad)
-        XCTAssertFalse(CleaningMode.deckC(.trackpad).locksKeyboard)
+        XCTAssertTrue(CleaningMode.deckC(.trackpad).locksKeyboard, "只清觸控板時鍵盤也要鎖")
         XCTAssertTrue(CleaningMode.all.locksKeyboard && CleaningMode.all.locksTrackpad)
     }
 

@@ -291,7 +291,7 @@ struct DeckLockHUD: View {
     private var title: LocalizedStringKey {
         switch target {
         case .keyboard: return "Keyboard locked"
-        case .trackpad: return "Trackpad locked"
+        case .trackpad: return "Keyboard & trackpad locked"
         case .keyboardAndTrackpad: return "Keyboard & trackpad locked"
         }
     }

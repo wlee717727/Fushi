@@ -23,9 +23,9 @@ struct PermissionsPane: View {
                     granted: permissions.accessibility,
                     symbol: "accessibility",
                     title: "Accessibility",
-                    detail: "Needed for Keyboard Cleaning, Trackpad Cleaning, and Full Lock: blocks input before it reaches other apps.",
+                    detail: "Needed for every cleaning mode: blocks every key and shortcut before it reaches other apps.",
                     action: permissions.requestAccessibility)
-                Text("Screen cleaning needs no permission. This page updates as soon as you turn it on.")
+                Text("This page updates as soon as you turn it on.")
                     .font(.callout)
                     .foregroundStyle(.secondary)
                     .padding(.top, 8)
