@@ -10,8 +10,8 @@ options:
 
 settings:
   base:
-    MARKETING_VERSION: 0.5.1
-    CURRENT_PROJECT_VERSION: 9
+    MARKETING_VERSION: 0.5.2
+    CURRENT_PROJECT_VERSION: 10
     SWIFT_VERSION: "5.0"
     # 最低支援 macOS 14 Sonoma；通用版 (Apple Silicon＋Intel)，沒有觸控螢幕的 Mac 也能用
     MACOSX_DEPLOYMENT_TARGET: "14.0"
@@ -149,6 +149,8 @@ targets:
     sources:
       - path: Sources/Fushi/Core
       - path: Sources/Fushi/Lock/EmergencyGuard.swift
+      - path: Sources/Fushi/Lock/SystemDefinedEvent.swift
+      - path: Sources/Fushi/Lock/KeyboardLocker.swift
       - path: Sources/FushiShared
       - path: Tests/FushiTests
     settings:

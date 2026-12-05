@@ -224,7 +224,8 @@ final class KeyboardLocker: @unchecked Sendable {
     }
 
     /// 在攔截執行緒上被呼叫。要快：只做判斷，不做任何耗時工作。
-    fileprivate func handle(type: CGEventType, event: CGEvent) -> Unmanaged<CGEvent>? {
+    /// 這裡只能用 CGEvent 的 API，絕對不要建立 NSEvent 或呼叫任何 AppKit／HIToolbox。
+    func handle(type: CGEventType, event: CGEvent) -> Unmanaged<CGEvent>? {
         let pass = Unmanaged.passUnretained(event)
         lock.lock()
         let running = active && Date() < deadline && ProcessInfo.processInfo.systemUptime < deadlineUptime
@@ -259,15 +260,27 @@ final class KeyboardLocker: @unchecked Sendable {
             return nil
         }
         if type.rawValue == Self.systemDefinedType {
-            // 功能鍵 (亮度、音量、媒體) 擋下；滑鼠按鍵狀態 (子類型 7) 放行
-            let subtype = NSEvent(cgEvent: event)?.subtype.rawValue ?? 0
-            if subtype == Self.auxMouseButtonsSubtype { return pass }
+            // 功能鍵 (亮度、音量、媒體、Caps Lock) 擋下；滑鼠按鍵狀態 (子類型 7) 放行
+            if SystemDefinedEvent.subtype(of: event) == Self.auxMouseButtonsSubtype { return pass }
             lock.lock(); _blockedCount &+= 1; lock.unlock()
             notifyBlocked(type)
             return nil
         }
         return pass
     }
+
+    #if DEBUG
+    /// 單元測試用：不建立真的攔截 (不需要權限、不會鎖住電腦的鍵盤)，只讓 `handle` 進入「清潔中」狀態
+    func activateForTesting(until deadline: Date) {
+        let remaining = max(0, deadline.timeIntervalSinceNow)
+        lock.lock()
+        self.deadline = deadline
+        self.deadlineUptime = ProcessInfo.processInfo.systemUptime + remaining
+        self.active = true
+        self.draining = false
+        lock.unlock()
+    }
+    #endif
 
     deinit { stopNow() }
 }
